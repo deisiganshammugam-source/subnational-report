@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding and Unlocking State-Level Growth Potential in Malaysia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="data/mys_epi_data.js"></script>
+<script src="data/mys_states_epi.js"></script>
+<style>
+/* ========== CSS RESET & VARIABLES ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #111827;
+  --surface: #1F2937;
+  --border: #374151;
+  --cyan: #06B6D4;
+  --amber: #F59E0B;
+  --emerald: #10B981;
+  --rose: #F43F5E;
+  --violet: #A78BFA;
+  --sky: #38BDF8;
+  --text: #F9FAFB;
+  --muted: #6B7280;
+  --heading-font: 'Playfair Display', serif;
+  --body-font: 'Inter', sans-serif;
+  --glow-cyan: 0 0 12px rgba(6,182,212,0.3);
+  --glow-amber: 0 0 12px rgba(245,158,11,0.3);
+  --glow-emerald: 0 0 12px rgba(16,185,129,0.3);
+  --glow-rose: 0 0 12px rgba(244,63,94,0.3);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== TOP NAV ========== */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(17,24,39,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.top-nav .logo {
+  font-family: var(--heading-font);
+  font-size: 0.95rem;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+.top-nav .nav-links {
+  display: flex;
+  gap: 0.15rem;
+  overflow-x: auto;
+  flex: 1;
+  justify-content: center;
+}
+.top-nav .nav-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.top-nav .nav-dot:hover, .top-nav .nav-dot.active {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: var(--glow-cyan);
+}
+.expand-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-family: var(--body-font);
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.expand-toggle:hover {
+  border-color: var(--cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+/* ========== HERO ========== */
+.hero {
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--amber), var(--emerald));
+}
+.hero .wb-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--cyan);
+  margin-bottom: 1.5rem;
+  padding: 0.3rem 1rem;
+  border: 1px solid rgba(6,182,212,0.3);
+  border-radius: 20px;
+}
+.hero h1 {
+  font-family: var(--heading-font);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.15;
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, var(--text), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero .subtitle {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  text-align: center;
+}
+.hero-stat .number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: var(--body-font);
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan);
+}
+.hero-stat .label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ========== SECTION CONTAINER ========== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ========== SECTION HEADERS ========== */
+.section-header {
+  font-family: var(--heading-font);
+  font-size: 1.8rem;
+  margin: 3rem 0 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+  color: var(--text);
+}
+
+/* ========== ACCORDION ========== */
+.accordion-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin: 2rem 0 1rem;
+}
+
+.km-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.km-card:hover {
+  border-color: rgba(6,182,212,0.3);
+}
+.km-card.active {
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px rgba(6,182,212,0.08);
+}
+
+.km-header {
+  display: flex;
+  align-items: center;
+  padding: 1.2rem 1.5rem;
+  cursor: pointer;
+  user-select: none;
+  gap: 1rem;
+}
+.km-number {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(6,182,212,0.1);
+  color: var(--cyan);
+  border: 1px solid rgba(6,182,212,0.2);
+}
+.km-title {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.km-toggle {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transition: transform 0.3s;
+  font-size: 1.2rem;
+}
+.km-card.active .km-toggle {
+  transform: rotate(180deg);
+  color: var(--cyan);
+}
+
+.km-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+.km-card.active .km-body {
+  max-height: 5000px;
+}
+.km-content {
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.km-content p {
+  margin: 1rem 0;
+  color: #D1D5DB;
+  font-size: 0.9rem;
+}
+.km-content p strong {
+  color: var(--text);
+}
+
+/* ========== CHART CONTAINERS ========== */
+.chart-wrapper {
+  background: rgba(17,24,39,0.5);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  position: relative;
+}
+.chart-wrapper .chart-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+.chart-wrapper .chart-subtitle {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.chart-wrapper .chart-source {
+  font-size: 0.65rem;
+  color: var(--muted);
+  margin-top: 0.8rem;
+  font-style: italic;
+}
+.chart-wrapper canvas {
+  display: block;
+  width: 100% !important;
+}
+.chart-canvas-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Period toggle for dumbbell */
+.period-toggle {
+  display: inline-flex;
+  gap: 0;
+  margin-bottom: 1rem;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.period-btn {
+  padding: 0.4rem 1.2rem;
+  font-size: 0.75rem;
+  font-family: var(--body-font);
+  font-weight: 600;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.period-btn.active {
+  background: var(--cyan);
+  color: var(--bg);
+  box-shadow: var(--glow-cyan);
+}
+
+/* ========== KEY NUMBER CARDS ========== */
+.key-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.key-number-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--cyan);
+  border-radius: 8px;
+  padding: 1.2rem;
+  text-align: center;
+}
+.key-number-card .value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan);
+}
+.key-number-card .desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+/* ========== QUADRANT DIAGRAM ========== */
+.quadrant-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.quadrant-cell {
+  padding: 1.5rem;
+  text-align: center;
+}
+.quadrant-cell .q-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.quadrant-cell .q-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.quadrant-cell .q-desc {
+  font-size: 0.65rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+.q-green { background: rgba(16,185,129,0.1); }
+.q-blue { background: rgba(6,182,212,0.1); }
+.q-gray { background: rgba(107,114,128,0.1); }
+.q-orange { background: rgba(245,158,11,0.1); }
+
+/* ========== FEDERAL LIST DIAGRAM ========== */
+.list-diagram {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.list-column {
+  border-radius: 8px;
+  padding: 1rem;
+}
+.list-column h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid;
+}
+.list-column ul {
+  list-style: none;
+  font-size: 0.78rem;
+}
+.list-column ul li {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.federal-col { background: rgba(6,182,212,0.08); }
+.federal-col h4 { border-color: var(--cyan); color: var(--cyan); }
+.concurrent-col { background: rgba(168,139,250,0.08); }
+.concurrent-col h4 { border-color: var(--violet); color: var(--violet); }
+.state-col { background: rgba(245,158,11,0.08); }
+.state-col h4 { border-color: var(--amber); color: var(--amber); }
+
+/* ========== DONUT LEGEND ========== */
+.donut-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+.donut-legend {
+  font-size: 0.75rem;
+}
+.donut-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+.donut-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* ========== POLICY REC CARDS ========== */
+.rec-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cyan);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+.rec-card h3 {
+  font-family: var(--heading-font);
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  color: var(--text);
+}
+.rec-card p {
+  font-size: 0.85rem;
+  color: #D1D5DB;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  margin-top: 4rem;
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+footer a { color: var(--cyan); }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .chart-row { grid-template-columns: 1fr; }
+  .list-diagram { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.5rem; flex-direction: column; align-items: center; }
+  .top-nav .nav-links { display: none; }
+  .top-nav { padding: 0.5rem 1rem; }
+  .container { padding: 0 0.75rem; }
+  .km-header { padding: 0.8rem; }
+  .km-header .km-number { width: 28px; height: 28px; font-size: 0.8rem; }
+  .km-header .km-title { font-size: 0.9rem; }
+  .km-body { padding: 0.8rem; }
+  .km-content p { font-size: 0.85rem; }
+  .donut-container { flex-direction: column; align-items: center; }
+  .donut-legend { margin-top: 0.5rem; }
+  .section-header { font-size: 1.3rem; }
+  .chart-wrapper { padding: 1rem; }
+  .chart-wrapper .chart-title { font-size: 0.9rem; }
+  .chart-wrapper .chart-subtitle { font-size: 0.75rem; }
+  .quadrant-grid { grid-template-columns: 1fr !important; }
+  .rec-card { padding: 1rem; }
+  .rec-card h3 { font-size: 0.95rem; }
+  /* Stacked flex layouts go vertical on mobile */
+  [style*="display:flex"][style*="gap:2rem"] { flex-direction: column !important; }
+  /* Quadrant 2x2 matrix in recommendations */
+  [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+  /* State profile grid */
+  #stateGrid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)) !important; }
+  /* Hero section */
+  .hero { padding: 2rem 1rem; }
+  .hero h1 { font-size: 1.5rem; }
+  .hero .subtitle { font-size: 0.9rem; }
+  /* Map containers */
+  #epiMapPeninsular, #epiMapEast, #perfMapPeninsular, #perfMapEast,
+  #epiStateMapPen, #epiStateMapEast { min-width: unset !important; height: 300px !important; }
+  /* Side-by-side charts stack */
+  .chart-wrapper[style*="flex:1"] { min-width: unset !important; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 0.5rem; }
+  .km-header { padding: 0.6rem; }
+  .km-body { padding: 0.6rem; }
+  .hero h1 { font-size: 1.2rem; }
+  .chart-wrapper { padding: 0.6rem; overflow-x: auto; }
+  .chart-wrapper canvas { display: block; width: 100% !important; }
+  .rec-card { padding: 0.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== TOP NAV ========== -->
+<nav class="top-nav">
+  <div class="logo">Subnational Growth</div>
+  <div class="nav-links">
+    <a href="#context" class="nav-dot" title="Context">C</a>
+    <a href="#km1" class="nav-dot" title="Key Message 1">1</a>
+    <a href="#km2" class="nav-dot" title="Key Message 2">2</a>
+    <a href="#km3" class="nav-dot" title="Key Message 3">3</a>
+    <a href="#km4" class="nav-dot" title="Key Message 4">4</a>
+    <a href="#km5" class="nav-dot" title="Key Message 5">5</a>
+    <a href="#km6" class="nav-dot" title="Key Message 6">6</a>
+    <a href="#km7" class="nav-dot" title="Key Message 7">7</a>
+    <a href="#km8" class="nav-dot" title="Key Message 8">8</a>
+    <a href="#km9" class="nav-dot" title="Key Message 9">9</a>
+    <a href="#km10" class="nav-dot" title="Key Message 10">10</a>
+  </div>
+  <button class="expand-toggle" onclick="toggleAll()">Expand All</button>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="wb-badge">World Bank Group &middot; January 2026</div>
+  <h1>Understanding and Unlocking State-Level Growth Potential in Malaysia</h1>
+  <p class="subtitle">A systematic analysis of growth dynamics across Malaysian states using new spatial data, nighttime lights, and district-level economic potential mapping.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="number" data-target="16">0</div>
+      <div class="label">States*</div>
+    </div>
+    <div class="hero-stat">
+      <div class="number" data-target="10">0</div>
+      <div class="label">Key Messages</div>
+    </div>
+    <div class="hero-stat">
+      <div class="number" data-target="3">0</div>
+      <div class="label">Policy Recommendations</div>
+    </div>
+  </div>
+  <div style="margin-top:1.2rem; font-size:0.7rem; color:var(--muted); font-style:italic;">*States and federal territories are all referred to as states for this report.</div>
+</section>
+
+<div class="container">
+
+<!-- ========== CONTEXT SECTION ========== -->
+<section id="context">
+  <h2 class="section-header">Context</h2>
+
+  <p style="color:#D1D5DB; margin-bottom:1.5rem;">Malaysia is approaching the status of a high-income economy in the next few years. However, current levels of inequality mean that a large portion of its population may not experience the benefits of this prosperity. By the end of this decade only less than half of its citizens will be classified as high-income individuals.</p>
+
+  <!-- High-income transition headline stats -->
+  <div class="key-numbers" style="margin-bottom:2rem;">
+    <div class="key-number-card" style="border-top-color:var(--amber);">
+      <div class="value" style="color:var(--amber); text-shadow:var(--glow-amber); font-size:1.6rem;">~2029</div>
+      <div class="desc">Projected year Malaysia crosses the<br>high-income country threshold</div>
+    </div>
+    <div class="key-number-card" style="border-top-color:var(--rose);">
+      <div class="value" style="color:var(--rose); text-shadow:var(--glow-rose);"><50%</div>
+      <div class="desc">Share of citizens classified as<br>high-income individuals by end of decade</div>
+    </div>
+    <div class="key-number-card" style="border-top-color:var(--cyan);">
+      <div class="value" style="font-size:1.5rem;">MYR 63,773</div>
+      <div class="desc">High-income threshold (GNI per capita)<br>in Ringgit terms</div>
+    </div>
+    <div class="key-number-card" style="border-top-color:var(--violet);">
+      <div class="value" style="color:var(--violet); font-size:1.5rem;">~30 years</div>
+      <div class="desc">Time for Kelantan to reach the<br>high-income threshold at 5% growth</div>
+    </div>
+  </div>
+
+  <!-- Figure A: Text statement + state-level bar chart -->
+  <div class="chart-wrapper" style="padding:2rem;">
+    <div style="font-family:var(--heading-font); font-size:1.5rem; color:var(--text); line-height:1.4; margin-bottom:1.5rem;">Malaysia is projected to attain high-income status by <span style="color:var(--cyan);">2029</span>, but over half the population will still be below the high-income threshold</div>
+
+    <!-- GNI per capita chart — directly after headline -->
+    <div style="font-size:1.05rem; font-weight:600; color:var(--text); margin-bottom:0.3rem;">State-level income distribution reveals the gap</div>
+    <div class="chart-subtitle" style="margin-bottom:0.3rem; color:var(--muted);">GNI per capita by state (MYR thousand, annual) — dashed line marks the high-income threshold of MYR 63,773</div>
+    <div style="height:320px; position:relative;">
+      <div class="chart-canvas-container" style="height:300px;"><canvas id="chartA_bottom"></canvas></div>
+    </div>
+    <div style="display:flex; justify-content:center; gap:2rem; margin-top:0.8rem; font-size:0.7rem;">
+      <span><span style="display:inline-block;width:12px;height:12px;background:#06B6D4;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> High income</span>
+      <span><span style="display:inline-block;width:12px;height:12px;background:#6B7280;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Upper middle income</span>
+      <span><span style="display:inline-block;width:12px;height:12px;background:#F59E0B;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Lower middle income</span>
+    </div>
+    <div class="chart-source" style="margin-bottom:2rem;">Source: World Bank (2025) A Fresh Take on Reducing Inequality and Enhancing Mobility in Malaysia. World Bank staff calculations based on data from World Development Indicators and DOSM HIES/BA.</div>
+
+    <!-- Poverty chart -->
+    <div style="font-size:1.05rem; font-weight:600; color:var(--text); margin-bottom:0.3rem;">Poorer states also face higher poverty rates</div>
+    <div class="chart-subtitle" style="margin-bottom:0.5rem;">Poverty rate in Malaysia in 2022, by state (%)</div>
+    <div style="height:400px; position:relative;">
+      <div class="chart-canvas-container" style="height:300px;"><canvas id="chartF"></canvas></div>
+    </div>
+    <div class="chart-source">Source: Department of Statistics Malaysia (DOSM).</div>
+  </div>
+
+  <!-- Framing write-up: regional inequality questions -->
+  <div class="chart-wrapper" style="padding:2rem 2rem 1.5rem;">
+    <div style="font-family:var(--heading-font); font-size:1.5rem; color:var(--text); line-height:1.4; margin-bottom:1rem;">How unequal are Malaysia's states?</div>
+    <div style="font-size:0.95rem; color:var(--muted); line-height:1.7; max-width:52rem;">
+      Malaysia has made significant progress as a nation, but the experience of that progress differs considerably from state to state. Average incomes in Kuala Lumpur, for instance, are several times higher than in Kelantan or Sabah. This raises a few questions worth exploring:
+      <ol style="margin:1rem 0 0 1.2rem; padding:0; color:var(--text);">
+        <li style="margin-bottom:0.5rem;"><strong>How large is the gap between states?</strong></li>
+        <li style="margin-bottom:0.5rem;"><strong>How does Malaysia's regional inequality compare to other countries?</strong></li>
+        <li><strong>Is the gap growing or narrowing over time?</strong></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Figure B: Unequal economic realities — visual infographic -->
+  <div class="chart-wrapper" style="padding:2rem;">
+    <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--cyan); margin-bottom:0.4rem;">Question 1</div>
+    <div class="chart-title" style="font-size:1.3rem; font-family:var(--heading-font); margin-bottom:0.3rem;">How large is the gap between states?</div>
+    <div style="font-size:0.95rem; color:var(--muted); line-height:1.6; margin-bottom:1.5rem;">There seems to be a sizable gap between the states.</div>
+
+    <!-- KL vs Kelantan visual comparison -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-bottom:2rem;">
+      <!-- KL Card -->
+      <div style="background:rgba(6,182,212,0.08); border:1px solid rgba(6,182,212,0.2); border-radius:12px; padding:1.5rem; text-align:center;">
+        <img src="img/flag_kl.svg" alt="KL Flag" style="width:72px; height:auto; border-radius:6px; border:1px solid rgba(255,255,255,0.15); box-shadow:0 2px 8px rgba(0,0,0,0.3); margin-bottom:0.8rem;">
+        <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); margin-bottom:0.3rem;">Richest State</div>
+        <div style="font-family:var(--heading-font); font-size:1.4rem; color:var(--text); margin-bottom:0.1rem;">W.P. Kuala Lumpur</div>
+        <div style="font-size:0.7rem; color:var(--muted); margin-bottom:0.5rem;">6% of national population</div>
+        <div style="font-size:2.2rem; font-weight:700; color:var(--cyan); text-shadow:var(--glow-cyan); margin:0.5rem 0;">RM 128,957</div>
+        <div style="font-size:0.75rem; color:var(--muted);">GNI per capita (2023)</div>
+        <div style="margin-top:1rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+          <div style="font-size:0.7rem; color:var(--muted); margin-bottom:0.2rem;">Income level comparable to</div>
+          <div style="font-size:1.1rem; font-weight:600; color:var(--text);">Portugal</div>
+        </div>
+        <div style="margin-top:0.6rem;">
+          <span style="font-size:0.65rem; background:rgba(6,182,212,0.15); color:var(--cyan); padding:0.2rem 0.6rem; border-radius:10px;">High income</span>
+        </div>
+      </div>
+
+      <!-- Kelantan Card -->
+      <div style="background:rgba(244,63,94,0.06); border:1px solid rgba(244,63,94,0.2); border-radius:12px; padding:1.5rem; text-align:center;">
+        <img src="img/flag_kelantan.svg" alt="Kelantan Flag" style="width:72px; height:auto; border-radius:6px; border:1px solid rgba(255,255,255,0.15); box-shadow:0 2px 8px rgba(0,0,0,0.3); margin-bottom:0.8rem;">
+        <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--rose); margin-bottom:0.3rem;">Poorest State</div>
+        <div style="font-family:var(--heading-font); font-size:1.4rem; color:var(--text); margin-bottom:0.1rem;">Kelantan</div>
+        <div style="font-size:0.7rem; color:var(--muted); margin-bottom:0.5rem;">6% of national population</div>
+        <div style="font-size:2.2rem; font-weight:700; color:var(--rose); text-shadow:var(--glow-rose); margin:0.5rem 0;">RM 16,500</div>
+        <div style="font-size:0.75rem; color:var(--muted);">GNI per capita (2023)</div>
+        <div style="margin-top:1rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+          <div style="font-size:0.7rem; color:var(--muted); margin-bottom:0.2rem;">Income level comparable to</div>
+          <div style="font-size:1.1rem; font-weight:600; color:var(--text);">Sri Lanka</div>
+        </div>
+        <div style="margin-top:0.6rem;">
+          <span style="font-size:0.65rem; background:rgba(245,158,11,0.15); color:var(--amber); padding:0.2rem 0.6rem; border-radius:10px;">Lower middle income</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Big 8x callout -->
+    <div style="text-align:center; margin:1.5rem 0 2rem;">
+      <div style="font-size:0.95rem; color:var(--text); font-weight:500;">The income gap between the richest and poorest state</div>
+      <div style="font-size:4.5rem; font-weight:900; font-family:var(--body-font); background:linear-gradient(135deg, var(--rose), var(--amber)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1.1; margin:0.3rem 0;">~8x</div>
+      <div style="font-size:0.85rem; color:var(--muted);">KL's GNI per capita is approximately eight times that of Kelantan</div>
+    </div>
+
+    <!-- Ratio bar chart (all states) -->
+    <div class="chart-subtitle" style="margin-bottom:0.5rem;">Ratio of KL's average GNI per capita compared to each state</div>
+    <div style="height:350px; position:relative;">
+      <div class="chart-canvas-container" style="height:300px;"><canvas id="chartB"></canvas></div>
+    </div>
+    <div class="chart-source">Source: World Bank staff calculations. *GNI per capita.</div>
+
+  </div>
+
+  <!-- Figure C: 90/10 ratio — range bars -->
+  <div class="chart-wrapper" style="padding:2rem;">
+    <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--cyan); margin-bottom:0.4rem;">Question 2</div>
+    <div class="chart-title" style="font-size:1.3rem; font-family:var(--heading-font); margin-bottom:0.3rem;">How does Malaysia's regional inequality compare to other countries?</div>
+    <div style="font-size:0.95rem; color:var(--muted); line-height:1.6; margin-bottom:0.8rem;">Malaysia's regional inequality appears more pronounced compared to both advanced economies and other emerging markets.</div>
+    <div class="chart-subtitle" style="margin-bottom:0.3rem;">How many times richer is the richest region compared to the poorest?</div>
+    <div style="font-size:0.8rem; color:var(--muted); margin-bottom:1.5rem; max-width:48rem;">This chart shows the 90th/10th percentile ratio of subnational GDP per capita. A higher number means the gap between the richest and poorest regions is larger. The range bar shows minimum and maximum values observed within each group.</div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2rem; margin:1.5rem 0;">
+      <!-- Advanced Economies -->
+      <div style="text-align:center; padding:1.5rem; border:1px solid var(--border); border-radius:12px;">
+        <div style="font-size:0.9rem; font-weight:600; color:var(--text); margin-bottom:0.8rem;">Advanced Economies</div>
+        <div style="font-size:2.2rem; font-weight:700; color:var(--cyan); text-shadow:var(--glow-cyan); margin-bottom:0.4rem;">1.6 – 1.8</div>
+        <div style="font-size:0.75rem; color:var(--muted);">90th/10th percentile ratio</div>
+      </div>
+
+      <!-- Emerging Markets -->
+      <div style="text-align:center; padding:1.5rem; border:1px solid var(--border); border-radius:12px;">
+        <div style="font-size:0.9rem; font-weight:600; color:var(--text); margin-bottom:0.8rem;">Emerging Markets</div>
+        <div style="font-size:2.2rem; font-weight:700; color:var(--sky); margin-bottom:0.4rem;">2.6 – 3.4</div>
+        <div style="font-size:0.75rem; color:var(--muted);">90th/10th percentile ratio</div>
+      </div>
+
+      <!-- Malaysia -->
+      <div style="text-align:center; padding:1.5rem; border:1px solid rgba(180,40,40,0.4); border-radius:12px; background:rgba(180,40,40,0.06);">
+        <div style="font-size:0.9rem; font-weight:700; color:var(--rose); margin-bottom:0.8rem;">Malaysia</div>
+        <div style="font-size:2.2rem; font-weight:700; color:var(--rose); text-shadow:var(--glow-rose); margin-bottom:0.4rem;">3.8 – 7.9</div>
+        <div style="font-size:0.75rem; color:var(--muted);">90th/10th percentile ratio</div>
+      </div>
+    </div>
+
+    <div class="chart-source" style="margin-top:1rem;">Source: IMF and World Bank staff calculations.</div>
+  </div>
+
+  <!-- Poverty chart moved to below the state GNI chart -->
+
+  <!-- Figure D: Income divergence — Question 3 -->
+  <div class="chart-wrapper" style="padding:2rem;">
+    <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--cyan); margin-bottom:0.4rem;">Question 3</div>
+    <div class="chart-title" style="font-size:1.3rem; font-family:var(--heading-font); margin-bottom:0.5rem;">Is the gap growing or narrowing over time?</div>
+    <div style="font-size:0.95rem; color:var(--muted); line-height:1.7; max-width:52rem; margin-bottom:1.5rem;">
+      Incomes have risen across all states over the past two decades, but not at the same pace. The richest states have been growing faster than the poorer ones, meaning that while everyone is better off, the distance between the front-runners and those further behind has widened. In short, the states that were already ahead are pulling further away, making it harder for poorer states to close the gap.
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+      <!-- Left: Median GDP bar comparison -->
+      <div>
+        <div style="font-size:0.9rem; font-weight:600; color:var(--text); margin-bottom:0.5rem;">Cross-state median GDP per capita</div>
+        <div style="display:flex; align-items:flex-end; justify-content:center; gap:3rem; height:240px; padding:1rem 0;">
+          <!-- 2005 bar -->
+          <div style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;">
+            <div style="font-size:0.8rem; font-weight:600; color:var(--cyan); margin-bottom:0.3rem;">MYR 23,143</div>
+            <div style="width:60px; height:55%; background:var(--cyan); border-radius:4px;"></div>
+            <div style="font-size:0.9rem; font-weight:600; color:var(--text); margin-top:0.5rem;">2005</div>
+          </div>
+          <!-- Arrow -->
+          <div style="display:flex; align-items:center; color:var(--muted); font-size:1.5rem; margin-bottom:2rem;">&#8599;</div>
+          <!-- 2023 bar -->
+          <div style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;">
+            <div style="font-size:0.8rem; font-weight:600; color:var(--cyan); margin-bottom:0.3rem;">MYR 39,521</div>
+            <div style="width:60px; height:90%; background:var(--cyan); border-radius:4px;"></div>
+            <div style="font-size:0.9rem; font-weight:600; color:var(--text); margin-top:0.5rem;">2023</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Standard deviation line chart -->
+      <div>
+        <div style="font-size:0.9rem; font-weight:600; color:var(--text); margin-bottom:0.5rem;">Cross-state standard deviation of GDP per capita</div>
+        <div style="height:240px; position:relative;">
+          <div class="chart-canvas-container" style="height:300px;"><canvas id="chartDivergence"></canvas></div>
+        </div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:0.5rem;">Higher standard deviation means bigger differences between states</div>
+      </div>
+    </div>
+
+    <div class="chart-source" style="margin-bottom:2rem;">Source: DOSM and World Bank staff calculations.</div>
+
+    <!-- Comparison: other countries converging -->
+    <div style="font-size:0.9rem; font-weight:600; color:var(--text); margin-bottom:0.3rem;">But in other countries, regional inequality has been narrowing</div>
+    <div style="font-size:0.85rem; color:var(--muted); line-height:1.6; margin-bottom:1rem; max-width:48rem;">In contrast, Brazil, China, and the EU have all seen their regional income gaps narrow over the past two decades. The chart below compares the standard deviation of subnational log incomes across these economies alongside Malaysia.</div>
+    <div style="height:300px; position:relative;">
+      <div class="chart-canvas-container" style="height:300px;"><canvas id="chartConvergence"></canvas></div>
+    </div>
+    <div class="chart-source">Source: IMF and World Bank staff calculations.</div>
+  </div>
+
+</section>
+
+<!-- ========== RECAP ========== -->
+<section>
+  <div class="chart-wrapper" style="padding:2rem;">
+    <div style="font-family:var(--heading-font); font-size:1.5rem; color:var(--text); line-height:1.4; margin-bottom:1.2rem;">So, what does this tell us?</div>
+    <div style="font-size:0.95rem; color:var(--muted); line-height:1.8; max-width:52rem;">
+      Malaysia is on track to become a high-income nation, but more than half of its population remains below the high-income threshold. There seems to be a sizable gap between states, and this gap appears more pronounced in Malaysia compared to other countries. Rather than narrowing over time, the gap has been widening, with richer states growing faster than poorer ones.
+      <br><br>
+      Taken together, these patterns point to a spatial dimension to inequality in Malaysia that warrants deeper research into the role of geography in shaping economic growth and opportunity across the country.
+    </div>
+  </div>
+</section>
+
+<!-- ========== KEY MESSAGES ACCORDION ========== -->
+<section id="key-messages">
+  <h2 class="section-header">Results: 10 Key Messages</h2>
+
+  <div class="accordion-controls">
+    <button class="expand-toggle" onclick="toggleAll()">Expand All</button>
+  </div>
+
+  <!-- KM1 -->
+  <div class="km-card" id="km1">
+    <div class="km-header" onclick="toggleCard('km1')">
+      <div class="km-number">1</div>
+      <div class="km-title">Richer states have grown faster than poorer states, resulting in divergence and increased regional income inequality</div>
+      <div class="km-toggle">&#9660;</div>
+    </div>
+    <div class="km-body">
+      <div class="km-content">
+        <p><strong>Over the past two decades, richer states have outpaced poorer states in growth.</strong> All states saw an increase in income, as indicated by the ratio of 2023 per capita GDP to 2005 per capita GDP being greater than one for all states. Furthermore, a positive correlation exists between per capita GDP growth rates from 2006 to 2023 and initial per capita GDP in 2005.</p>
+
+        <div class="chart-row">
+          <div class="chart-wrapper">
+            <div class="chart-title">All states experienced an increase in income over the past two decades</div>
+            <div class="chart-subtitle">The ratio of GDP per capita in 2023 to 2005</div>
+            <div class="chart-canvas-container" style="height:300px;"><canvas id="chart1"></canvas></div>
+            <div class="chart-source">Source: World Bank staff calculation.</div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Richer states grew faster than the poorer states</div>
+            <div class="chart-subtitle">Average log per capita GDP growth rate (2006-2023) vs initial GDP per capita (2005)</div>
+            <div style="font-size:0.85rem; color:var(--muted); line-height:1.6; margin-bottom:0.8rem;">The positive correlation suggests that richer states have actually been growing faster than the poorer states.</div>
+            <div style="height:400px; position:relative;">
+              <div class="chart-canvas-container" style="height:300px;"><canvas id="chart2"></canvas></div>
+            </div>
+            <div class="chart-source">Source: World Bank staff calculation. Malaysia correlation: 0.41</div>
+          </div>
+        </div>
+
+        <p><strong>As richer states have grown faster than poorer ones, income inequality between regions has widened, resulting in divergence.</strong> The divergence trend in Malaysia contrasts with the convergence observed in China, Brazil, and the European Union.</p>
+
+        <div style="background:rgba(6,182,212,0.06); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin-top:1.2rem;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); margin-bottom:0.4rem;">In simple terms</div>
+          <div style="font-size:0.9rem; color:var(--text); line-height:1.6;">Think of it as a 100-metre race. The runners in front are sprinting faster than those at the back. Over time, the gap between them only grows wider, making it increasingly difficult for those behind to catch up. This is what is happening across Malaysia's states, and it risks deepening inequality further.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KM2 -->
+  <div class="km-card" id="km2">
+    <div class="km-header" onclick="toggleCard('km2')">
+      <div class="km-number">2</div>
+      <div class="km-title">Contrary to global trends, most Malaysian states have increased their potential growth in the last decade</div>
+      <div class="km-toggle">&#9660;</div>
+    </div>
+    <div class="km-body">
+      <div class="km-content">
+        <p><strong>States in Malaysia have accelerated their potential output growth, in contrast to the global trend of slowing potential growth.</strong> Collectively, Malaysia's states saw potential output growth average an estimated 4.4 percent per year from 2001 to 2010, rising to 5.1 percent per year between 2011 and 2021. This growth trend contrasts sharply with the global trend among EMDEs, where potential growth fell from 6 percent to 4.9 percent.</p>
+
+        <div style="display:flex; flex-direction:column; align-items:center; gap:0.8rem; margin:1.5rem auto; width:100%;">
+          <!-- Malaysia -->
+          <div style="display:flex; align-items:center; justify-content:center; background:rgba(6,182,212,0.06); border:1px solid rgba(6,182,212,0.2); border-radius:10px; padding:0.8rem 1.2rem; gap:1.2rem;">
+            <div style="font-size:0.85rem; font-weight:700; color:var(--cyan); min-width:80px;">Malaysia</div>
+            <div style="font-size:1.4rem; font-weight:700; color:var(--text);">4.4%</div>
+            <div style="font-size:0.7rem; color:var(--muted);">2001–2010</div>
+            <div style="font-size:1.2rem; color:var(--emerald);">&#10132;</div>
+            <div style="font-size:1.4rem; font-weight:700; color:var(--emerald); text-shadow:var(--glow-emerald);">5.1%</div>
+            <div style="font-size:0.7rem; color:var(--muted);">2011–2021</div>
+            <div style="font-size:0.8rem; color:var(--emerald); font-weight:700; min-width:70px; text-align:right;">&#9650; +0.7 pp</div>
+          </div>
+          <!-- EMDEs -->
+          <div style="display:flex; align-items:center; justify-content:center; background:rgba(244,63,94,0.04); border:1px solid rgba(244,63,94,0.2); border-radius:10px; padding:0.8rem 1.2rem; gap:1.2rem;">
+            <div style="font-size:0.85rem; font-weight:700; color:var(--rose); min-width:80px;">EMDEs</div>
+            <div style="font-size:1.4rem; font-weight:700; color:var(--text);">6.0%</div>
+            <div style="font-size:0.7rem; color:var(--muted);">2001–2010</div>
+            <div style="font-size:1.2rem; color:var(--rose);">&#10132;</div>
+            <div style="font-size:1.4rem; font-weight:700; color:var(--rose); text-shadow:var(--glow-rose);">4.9%</div>
+            <div style="font-size:0.7rem; color:var(--muted);">2011–2021</div>
+            <div style="font-size:0.8rem; color:var(--rose); font-weight:700; min-width:70px; text-align:right;">&#9660; −1.1 pp</div>
+          </div>
+        </div>
+
+        <div class="chart-wrapper">
+          <div class="chart-title">Potential output growth has accelerated across most Malaysian states</div>
+          <div class="chart-subtitle">Potential growth by state and period (%)</div>
+          <div style="height:420px; position:relative;">
+            <div class="chart-canvas-container" style="height:300px;"><canvas id="chart12"></canvas></div>
+          </div>
+          <div class="chart-source">Source: Kose and Ohnsorge (2024); World Bank.</div>
+        </div>
+
+        <div style="background:rgba(6,182,212,0.06); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin-top:1.2rem;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); margin-bottom:0.4rem;">In simple terms</div>
+          <div style="font-size:0.9rem; color:var(--text); line-height:1.6;">Potential growth is like an economy's speed limit: the fastest it can grow without overheating, based on the resources it has, such as workers, capital, and how productively they are used. Compared to other countries, Malaysian states appear to have the necessary resources to support higher growth. This means there is room for states to grow faster than what we actually observe, which is an encouraging sign for the country's development prospects.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KM3 -->
+  <div class="km-card" id="km3">
+    <div class="km-header" onclick="toggleCard('km3')">
+      <div class="km-number">3</div>
+      <div class="km-title">Poorer states could have caught up to richer states if their actual growth had matched their potential growth</div>
+      <div class="km-toggle">&#9660;</div>
+    </div>
+    <div class="km-body">
+      <div class="km-content">
+        <p><strong>Based on potential output growth estimates, poorer regions in Malaysia had the opportunity to converge and catch up to the leading states.</strong> In both decades, potential growth estimates were higher for lower-income regions, allowing for the conditions of convergence. If the states had grown at their potential growth rates, convergence could have been achieved.</p>
+
+        <div class="chart-wrapper">
+          <div class="chart-title">Poorer states had higher potential growth, suggesting convergence was possible</div>
+          <div class="chart-subtitle">Potential growth (2011–2021) vs initial GDP per capita (2005)</div>
+          <div style="font-size:0.85rem; color:var(--muted); line-height:1.6; margin-bottom:0.8rem;">The negative correlation shows that poorer states had higher estimated potential growth, meaning the conditions for catching up were in place.</div>
+          <div style="height:400px; position:relative;">
+            <div class="chart-canvas-container" style="height:300px;"><canvas id="chart3"></canvas></div>
+          </div>
+          <div class="chart-source">Source: Kose and Ohnsorge (2024); World Bank.</div>
+        </div>
+
+        <div style="background:rgba(6,182,212,0.06); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin-top:1.2rem;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); margin-bottom:0.4rem;">In simple terms</div>
+          <div style="font-size:0.9rem; color:var(--text); line-height:1.6;">The data shows that poorer states actually had the capacity to grow faster than richer ones. If every state had grown at its estimated potential, the poorer states would have gradually closed the gap. The opportunity for convergence was there.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KM4 -->
+  <div class="km-card" id="km4">
+    <div class="km-header" onclick="toggleCard('km4')">
+      <div class="km-number">4</div>
+      <div class="km-title">However, most states underperformed relative to their potential growth, with poorer states exhibiting a larger disparity</div>
+      <div class="km-toggle">&#9660;</div>
+    </div>
+    <div class="km-body">
+      <div class="km-content">
+        <p><strong>Most of Malaysia's states have underperformed relative to their potential output growth, with actual growth falling short of potential in recent years.</strong> The difference between actual and potential growth is larger for lower-income regions compared to higher-income states.</p>
+
+        <div class="chart-wrapper">
+          <div class="chart-title">Many states in Malaysia have performed below their estimated potential growth</div>
+          <div class="chart-subtitle">Difference between actual and potential average growth rates by decades, Percentage points</div>
+          <div class="period-toggle">
+            <button class="period-btn active" onclick="switchPeriod('2006-2010', this)">2006-10</button>
+            <button class="period-btn" onclick="switchPeriod('2011-2021', this)">2011-21</button>
+          </div>
+          <svg id="dumbbellChart" width="100%" height="500"></svg>
+          <div class="chart-source">Source: Kose and Ohnsorge (2024); World Bank.</div>
+        </div>
+
+        <div style="background:rgba(6,182,212,0.06); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin-top:1.2rem;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); margin-bottom:0.4rem;">In simple terms</div>
+          <div style="font-size:0.9rem; color:var(--text); line-height:1.6;">Despite having the resources to grow faster, most states did not reach their potential, and the shortfall was larger for poorer states. It is as though the slower runners in the race also stumbled more often, falling even further behind than they needed to.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KM5 -->
+  <div class="km-card" id="km5">
+    <div class="km-header" onclick="toggleCard('km5')">
+      <div class="km-number">5</div>
+      <div class="km-title">Several structural factors help explain these outcomes, including friction in labor and capital mobility, limited structural transformation, and lower educational attainment</div>
+      <div class="km-toggle">&#9660;</div>
+    </div>
+    <div class="km-body">
+      <div class="km-content">
+        <p><strong>The absence of convergence in Malaysia suggests that the assumptions of the neoclassical model do not fully hold.</strong> Barriers to factor mobility and the agglomeration of certain sectors, among other factors, may account for the increasing disparity.</p>
+        <p>Internal migration is low and declining (0.46% in 2022), non-pecuniary factors like cultural norms and family ties keep people attached to local areas, land ownership rules in Kelantan restrict capital mobility, and poorer states have limited structural transformation from agriculture to services/industry.</p>
+
+        <div class="chart-row">
+          <div class="chart-wrapper">
+            <div class="chart-title">Internal migration is low and declining</div>
+            <div class="chart-subtitle">Inter-state migration rate (% of population)</div>
+            <div style="height:280px; position:relative;">
+              <div class="chart-canvas-container" style="height:300px;"><canvas id="chartMigration"></canvas></div>
+            </div>
+            <div class="chart-source">Source: DOSM, Population and Housing Census; Labour Force Survey.</div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Educational attainment varies between states</div>
+            <div class="chart-subtitle">Share of occupations by skill and state, Percentage</div>
+            <div class="chart-canvas-container" style="height:300px;"><canvas id="chart24"></canvas></div>
+            <div class="chart-source">Source: World Bank (2024) and Malaysia Productivity Council (2024).</div>
+          </div>
+        </div>
+
+        <div style="background:rgba(6,182,212,0.06); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin-top:1.2rem;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); margin-bottom:0.4rem;">In simple terms</div>
+          <div style="font-size:0.9rem; color:var(--text); line-height:1.6;">Several real-world barriers help explain why poorer states could not reach their potential. Workers find it difficult to move to where the jobs are, investment does not flow easily to less developed areas, many poorer states remain dependent on agriculture, and educational attainment is lower in these regions. These frictions hold back growth where it is needed most.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KM6 -->
+  <div class="km-card" id="km6">
+    <div class="km-header" onclick="toggleCard('km6')">
+      <div class="km-number">6</div>
+      <div class="km-title">Even within individual states, economic potential varies significantly across districts</div>
+      <div class="km-toggle">&#9660;</div>
+    </div>
+    <div class="km-body">
+      <div class="km-content">
+        <p><strong>How is the Economic Potential Index different from potential growth?</strong> The previous key messages examined potential growth, which estimates how fast a state's economy can grow based on its available inputs: workers, capital, and productivity. It is a measure of speed. The Economic Potential Index (EPI) takes a different approach. It asks what building blocks a district has on the ground, such as infrastructure, connectivity, education levels, market access, and institutional quality, to assess how well-positioned that district is to support economic activity. It is a measure of foundation. A district can score high on the EPI (good infrastructure, educated workforce) but still grow slowly if there are frictions preventing it from realising that potential. The two measures complement each other: potential growth tells you the ceiling, while the EPI tells you how solid the foundation is.</p>
+
+        <p><strong>The EPI reveals significant regional disparities at the district level.</strong> States like Kuala Lumpur and Labuan top the EPI scores, while poorer states such as Sarawak, Sabah, and Kelantan show lower average EPI scores. However, there is notable variation within states.</p>
+
+        <div class="chart-wrapper">
+          <div class="chart-title">Poorer states show lower average EPI scores</div>
+          <div class="chart-subtitle">Average EPI score by state</div>
+          <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+            <div id="epiStateMapPen" style="flex:1; min-width:280px; height:380px;"></div>
+            <div id="epiStateMapEast" style="flex:1; min-width:280px; height:380px;"></div>
+          </div>
+          <div style="display:flex; justify-content:center; gap:1.2rem; margin-top:0.8rem; font-size:0.75rem; flex-wrap:wrap;">
+            <span><span style="display:inline-block;width:14px;height:14px;background:#cc2a2a;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Very low</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#e08214;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Low</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#f7e5b2;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Medium</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#92c5de;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> High</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#2166ac;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Very high</span>
+          </div>
+          <div class="chart-source">Source: World Bank staff calculation.</div>
+        </div>
+
+        <div class="chart-wrapper">
+          <div class="chart-title">A low-potential state does not mean all its districts are low-potential</div>
+          <div class="chart-subtitle">Economic Potential Index of Malaysian Districts</div>
+          <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+            <div id="epiMapPeninsular" style="flex:1; min-width:300px; height:450px;"></div>
+            <div id="epiMapEast" style="flex:1; min-width:300px; height:450px;"></div>
+          </div>
+          <div style="display:flex; justify-content:center; gap:1.2rem; margin-top:0.8rem; font-size:0.75rem; flex-wrap:wrap;">
+            <span><span style="display:inline-block;width:14px;height:14px;background:#cc2a2a;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Very low</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#e08214;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Low</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#f7e5b2;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Medium</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#92c5de;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> High</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#2166ac;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Very high</span>
+          </div>
+          <div class="chart-source">Source: World Bank staff calculation.</div>
+        </div>
+
+        <div style="background:rgba(6,182,212,0.06); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin-top:1.2rem;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); margin-bottom:0.4rem;">In simple terms</div>
+          <div style="font-size:0.9rem; color:var(--text); line-height:1.6;">
+            Inequality is not just a story about states. Even within the same state, some districts have much stronger economic potential than others. A state's average can mask wide differences between its most and least developed areas.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KM7 -->
+  <div class="km-card" id="km7">
+    <div class="km-header" onclick="toggleCard('km7')">
+      <div class="km-number">7</div>
+      <div class="km-title">Some districts exceeded or fell short of their estimated economic potential in both richer and poorer states</div>
+      <div class="km-toggle">&#9660;</div>
+    </div>
+    <div class="km-body">
+      <div class="km-content">
+        <p><strong>Having measured each district's economic potential through the EPI, the next step is to assess whether districts are actually living up to that potential.</strong> The EPI provides an estimate of the economic output a district should be able to achieve, given its available resources (infrastructure, human capital, market access, and institutional quality). Using nighttime lights data as a proxy, the report estimates each district's actual GDP per capita and compares it against the predicted GDP per capita from the EPI model. A district whose actual output exceeds its predicted level is classified as overperforming; one that falls short is classified as underperforming.</p>
+
+        <p><strong>This comparison produces a two-by-two framework that classifies districts along two dimensions: economic potential and economic performance.</strong> The vertical axis captures performance (whether a district is producing above or below what its endowments predict), and the horizontal axis captures potential (the EPI score). Together, they sort districts into four quadrants, each with distinct policy implications.</p>
+
+        <div class="quadrant-grid">
+          <div class="quadrant-cell q-blue">
+            <div class="q-label" style="color:var(--cyan);">Q2: Low Potential, High Performance</div>
+            <div class="q-value" style="color:var(--cyan);">23%</div>
+            <div class="q-desc">of GDP by district</div>
+            <div style="font-size:0.75rem; color:var(--muted); margin-top:0.3rem;">Performing above expectations despite limited endowments</div>
+          </div>
+          <div class="quadrant-cell q-green">
+            <div class="q-label" style="color:var(--emerald);">Q1: High Potential, High Performance</div>
+            <div class="q-value" style="color:var(--emerald);">33%</div>
+            <div class="q-desc">of GDP by district</div>
+            <div style="font-size:0.75rem; color:var(--muted); margin-top:0.3rem;">Strong foundations and delivering on that promise</div>
+          </div>
+          <div class="quadrant-cell q-gray">
+            <div class="q-label" style="color:var(--muted);">Q3: Low Potential, Low Performance</div>
+            <div class="q-value" style="color:var(--muted);">16%</div>
+            <div class="q-desc">of GDP by district</div>
+            <div style="font-size:0.75rem; color:var(--muted); margin-top:0.3rem;">Lacking both endowments and outcomes</div>
+          </div>
+          <div class="quadrant-cell q-orange">
+            <div class="q-label" style="color:var(--amber);">Q4: High Potential, Low Performance</div>
+            <div class="q-value" style="color:var(--amber);">28%</div>
+            <div class="q-desc">of GDP by district</div>
+            <div style="font-size:0.75rem; color:var(--muted); margin-top:0.3rem;">Good foundations but not translating into outcomes</div>
+          </div>
+        </div>
+
+        <div class="chart-wrapper">
+          <div class="chart-title">Malaysian districts display varying levels of economic potential and performance</div>
+          <div class="chart-subtitle">Performance-Potential classification of Malaysian districts</div>
+          <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+            <div id="perfMapPeninsular" style="flex:1; min-width:300px; height:450px;"></div>
+            <div id="perfMapEast" style="flex:1; min-width:300px; height:450px;"></div>
+          </div>
+          <div style="display:flex; justify-content:center; gap:1.2rem; margin-top:0.8rem; font-size:0.75rem; flex-wrap:wrap;">
+            <span><span style="display:inline-block;width:14px;height:14px;background:#6B7280;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Low potential, Low performance</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#F59E0B;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> High potential, Low performance</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#06B6D4;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Low potential, High performance</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#10B981;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> High potential, High performance</span>
+          </div>
+          <div class="chart-source">Source: World Bank staff calculation.</div>
+        </div>
+
+        <div style="background:rgba(6,182,212,0.06); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin-top:1.2rem;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); margin-bottom:0.4rem;">In simple terms</div>
+          <div style="font-size:0.9rem; color:var(--text); line-height:1.6;">Not every district lives up to its potential, and not every underperformer is in a poor state. Some districts in richer states also fall short, while some in poorer states do better than expected. This suggests that local factors, not just state-level conditions, play an important role.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KM8 -->
+  <div class="km-card" id="km8">
+    <div class="km-header" onclick="toggleCard('km8')">
+      <div class="km-number">8</div>
+      <div class="km-title">Nighttime light data indicates that regions surrounding high economic activity experience stronger economic performance</div>
+      <div class="km-toggle">&#9660;</div>
+    </div>
+    <div class="km-body">
+      <div class="km-content">
+        <p><strong>Evidence of spatial spillovers in Malaysia reveals that districts near high economic activity hubs exhibit stronger economic performance.</strong> NTL growth in Peninsular Malaysia is primarily driven by peripheral areas near urban centers, reflecting a pattern of urban sprawl. Established urban centres like Kuala Lumpur, Johor Bahru, and George Town experience relatively lower nighttime light growth, while their adjacent areas grow faster, as surrounding suburban and peripheral zones catch up with fresh investments, new housing, and industrial projects.</p>
+
+        <p><strong>The urban sprawl phenomenon is further reflected in the increasingly unequal distribution of city sizes across Malaysia.</strong> Zipf's law suggests that a country's largest city should be about twice as large as the second-largest, three times as large as the third-largest, and so on. In Malaysia, city sizes are less equally distributed than predicted by Zipf's law, and the inequality in city sizes has increased between 2010 and 2020. Bigger cities have grown disproportionately faster than smaller ones, driving Malaysia's city size distribution further away from what Zipf's law would predict.</p>
+
+        <div class="chart-wrapper">
+          <div class="chart-title">Large cities grew larger between 2010 and 2020</div>
+          <div class="chart-subtitle">Log rank vs. log population of Malaysian cities</div>
+          <div class="chart-canvas-container" style="height:320px;"><canvas id="chartZipf" height="320"></canvas></div>
+          <div class="chart-source">Source: World Bank staff calculations based on DOSM census data.</div>
+        </div>
+
+        <div style="background:rgba(6,182,212,0.06); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin-top:1.2rem;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); margin-bottom:0.4rem;">In simple terms</div>
+          <div style="font-size:0.9rem; color:var(--text); line-height:1.6;">Areas located near economic hubs like KL tend to benefit from that proximity, as economic activity spills over to surrounding districts. Think of it as a ripple effect: the closer you are to a thriving centre, the more likely your area benefits too. Districts far from these centres miss out on this advantage. At the same time, larger cities are growing faster than smaller ones, making the urban landscape more unequal over time.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KM9 -->
+  <div class="km-card" id="km9">
+    <div class="km-header" onclick="toggleCard('km9')">
+      <div class="km-number">9</div>
+      <div class="km-title">Malaysian states have relatively limited functional responsibilities and a much smaller fiscal envelope than those in other federations</div>
+      <div class="km-toggle">&#9660;</div>
+    </div>
+    <div class="km-body">
+      <div class="km-content">
+        <p><strong>Malaysia is a highly centralized federation, with the federal government exercising powers and responsibilities that typically belong to subnational governments.</strong> According to the Constitution, the exclusive powers of the federal government extend to areas such as education (encompassing elementary, secondary, and tertiary levels, as well as vocational training and teacher regulation), healthcare (including hospitals and clinics), and water supply. These areas are traditionally assigned to subnational governments in most other federations. As a result, state governments are left with limited functional responsibilities, primarily land, agriculture, forestry, and local governance.</p>
+
+        <div class="list-diagram">
+          <div class="list-column federal-col">
+            <h4>Federal List</h4>
+            <ul>
+              <li>External Affairs</li>
+              <li>National Defence</li>
+              <li>National Security</li>
+              <li>Trade</li>
+              <li>Education (all levels)</li>
+              <li>Medicine &amp; Health</li>
+              <li>Water Supply</li>
+              <li>Tourism</li>
+              <li>Communication &amp; Transport</li>
+              <li>Electricity</li>
+            </ul>
+          </div>
+          <div class="list-column concurrent-col">
+            <h4>Concurrent List</h4>
+            <ul>
+              <li>Social Welfare</li>
+              <li>National Parks</li>
+              <li>Public Health</li>
+              <li>Drainage &amp; Irrigation</li>
+            </ul>
+          </div>
+          <div class="list-column state-col">
+            <h4>State List</h4>
+            <ul>
+              <li>Islamic Law</li>
+              <li>Land</li>
+              <li>Agriculture</li>
+              <li>Forestry</li>
+              <li>Local Government</li>
+              <li>Roads &amp; Bridges (not in Federal List)</li>
+            </ul>
+          </div>
+        </div>
+
+        <p><strong>Since states have a smaller functional role, it follows that their revenues and expenditures are lower compared to subnational governments in other federations and even some unitary systems.</strong> Malaysian state revenues accounted for only about 21 percent of total general government revenues, while state expenditures accounted for only about 12 percent. In most federal countries and in several unitary systems like Japan, Korea, Indonesia, and Vietnam, subnational governments are responsible for over 30 percent of public spending.</p>
+
+        <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+          <div class="chart-wrapper" style="flex:1; min-width:300px;">
+            <div class="chart-title">Subnational revenues are lower in Malaysia</div>
+            <div class="chart-subtitle">Share of state revenue of total general government revenue, % (2020)</div>
+            <div class="chart-canvas-container" style="height:300px;"><canvas id="chart39rev"></canvas></div>
+          </div>
+          <div class="chart-wrapper" style="flex:1; min-width:300px;">
+            <div class="chart-title">Subnational expenditures are also lower in Malaysia</div>
+            <div class="chart-subtitle">Share of state expenditure of total general government expenditure, % (2020)</div>
+            <div class="chart-canvas-container" style="height:300px;"><canvas id="chart39"></canvas></div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:1.5rem; margin-top:0.5rem; font-size:0.75rem;">
+          <span><span style="display:inline-block;width:14px;height:14px;background:rgba(6,182,212,0.7);border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Federal system</span>
+          <span><span style="display:inline-block;width:14px;height:14px;background:rgba(148,163,184,0.5);border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Unitary system</span>
+          <span><span style="display:inline-block;width:14px;height:14px;background:rgba(244,63,94,0.9);border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Malaysia</span>
+        </div>
+        <div class="chart-source" style="text-align:center;">Source: 2022 Synthesis Report World Observatory on Subnational Government Finance and Investment, OECD.</div>
+
+        <div style="background:rgba(6,182,212,0.06); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin-top:1.2rem;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); margin-bottom:0.4rem;">In simple terms</div>
+          <div style="font-size:0.9rem; color:var(--text); line-height:1.6;">Compared to other federal countries, Malaysian states have very limited control over their own spending and responsibilities. Key areas like education, healthcare, and water supply are managed by the federal government. This means states have fewer tools and less fiscal space to address their own development challenges.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KM10 -->
+  <div class="km-card" id="km10">
+    <div class="km-header" onclick="toggleCard('km10')">
+      <div class="km-number">10</div>
+      <div class="km-title">States rely on sizeable discretionary federal transfers, which are characterized by limited transparency in allocation</div>
+      <div class="km-toggle">&#9660;</div>
+    </div>
+    <div class="km-body">
+      <div class="km-content">
+        <p><strong>Each state government's ability to generate its own revenue and its reliance on federal transfers varies significantly.</strong> Between 2018 and 2022, federal transfers accounted for less than 30 percent of total revenue in Selangor, Sabah, and Sarawak. Conversely, federal transfers comprised more than 70 percent of total revenue in Perlis and Terengganu. For the remaining states, these transfers constitute approximately 50 to 60 percent of their total revenue.</p>
+
+        <div class="chart-wrapper">
+          <div class="chart-title">The capacity of each state to generate its own revenue and its reliance on federal transfers varies significantly</div>
+          <div class="chart-subtitle">Average share of state revenue from 2018 to 2022, Percentage</div>
+          <div class="chart-canvas-container" style="height:340px;"><canvas id="chart40" height="340"></canvas></div>
+          <div style="display:flex; justify-content:center; gap:1.2rem; margin-top:0.6rem; font-size:0.75rem; flex-wrap:wrap;">
+            <span><span style="display:inline-block;width:14px;height:14px;background:#F59E0B;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Intergovernmental Transfer</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#06B6D4;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Non-Tax Revenue</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#8B5CF6;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Other Non-Revenue Receipts</span>
+            <span><span style="display:inline-block;width:14px;height:14px;background:#10B981;border-radius:2px;vertical-align:middle;margin-right:4px;"></span> Tax Revenue</span>
+          </div>
+          <div class="chart-source">Source: State financial documents. Note: Oil-related transfers from the federal to Sarawak and Sabah governments are classified as non-tax revenue.</div>
+        </div>
+
+        <p><strong>There seems to be no clear set of rules or formulas guiding the allocation of certain federal grants.</strong> As of 2022, the federal government disburses at least 15 types of grants to state governments. Among these, only three have their allocation rules explicitly provided in the Constitution. Capitation Grants and State Road Maintenance Grants constitute about two-thirds of total transfers. The allocation criteria for the remaining grants are generally outlined without explicit rules, leaving significant discretion to the executive branch.</p>
+
+        <div class="chart-wrapper">
+          <div class="chart-title">About one-third of total transfers to states does not have explicit transfer rules</div>
+          <div class="chart-subtitle">Average federal grants to state governments, 2018-2022</div>
+          <div class="donut-container">
+            <div style="flex-shrink:0; width:220px; height:220px;">
+              <canvas id="chart41" width="220" height="220"></canvas>
+            </div>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+          <div class="chart-source">Source: State financial documents.</div>
+        </div>
+
+        <div style="background:rgba(6,182,212,0.06); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin-top:1.2rem;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); margin-bottom:0.4rem;">In simple terms</div>
+          <div style="font-size:0.9rem; color:var(--text); line-height:1.6;">A large share of state funding comes from federal grants, and for many of these grants, there are no clear rules on how the money is divided. This lack of transparency makes it difficult to assess whether resources are being directed to where they are needed most.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ========== POLICY RECOMMENDATIONS ========== -->
+<section id="policy-recs">
+  <h2 class="section-header">Policy Recommendations</h2>
+
+  <div class="rec-card" style="border-left-color:var(--cyan);">
+    <h3>Recommendation 1: Unlock growth drivers in mid-sized cities with unrealized potential and minimal spatial constraints</h3>
+    <p>Developing Malaysia's mid-sized cities could help reduce regional disparities. Mid-sized cities like Timur Laut, Kota Bharu, and Kuantan hold significant untapped potential to spur inclusive development. Enhancing infrastructure, fostering innovation, and improving public service delivery in these cities could transform them into dynamic economic hubs.</p>
+    <p>Combining district-level insights from the EPI methodology with population data allows the identification of specific cities as opportunities: those smaller in size but demonstrating strong growth potential. Districts in the lower-right quadrant (Q4) represent areas with high development potential yet currently underperforming economically, and importantly, not constrained by overcrowding.</p>
+    <div class="chart-wrapper">
+      <div class="chart-title">There are opportunities in developing mid-sized cities with high economic potential</div>
+      <div class="chart-subtitle">EPI score (x-axis) vs. Economic performance (y-axis), bubble size = population</div>
+      <div class="chart-canvas-container" style="height:400px;"><canvas id="chartBubble" height="400"></canvas></div>
+      <div style="display:flex; justify-content:center; gap:1.2rem; margin-top:0.6rem; font-size:0.75rem; flex-wrap:wrap;">
+        <span><span style="display:inline-block;width:14px;height:14px;background:rgba(16,185,129,0.5);border-radius:50%;vertical-align:middle;margin-right:4px;"></span> Q1: High Potential, High Performance</span>
+        <span><span style="display:inline-block;width:14px;height:14px;background:rgba(6,182,212,0.5);border-radius:50%;vertical-align:middle;margin-right:4px;"></span> Q2: Low Potential, High Performance</span>
+        <span><span style="display:inline-block;width:14px;height:14px;background:rgba(107,114,128,0.5);border-radius:50%;vertical-align:middle;margin-right:4px;"></span> Q3: Low Potential, Low Performance</span>
+        <span><span style="display:inline-block;width:14px;height:14px;background:rgba(245,158,11,0.5);border-radius:50%;vertical-align:middle;margin-right:4px;"></span> Q4: High Potential, Low Performance</span>
+      </div>
+      <div class="chart-source">Source: World Bank staff calculations based on DOSM data. Note: Bubble size represents district population. Cities are urban districts with population over 10,000.</div>
+    </div>
+  </div>
+
+  <div class="rec-card" style="border-left-color:var(--amber);">
+    <h3>Recommendation 2: Implement differentiated development strategies that consider the unique characteristics and needs of each district or city</h3>
+    <p>State-level analyses often overlook significant intra-state variations that are crucial for understanding regional economic dynamics. By concentrating on district-level data, policymakers gain a clearer understanding of economic potential and performance, leading to more effective and tailored interventions. The performance-potential framework classifies districts into four quadrants, each requiring a distinct policy approach.</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(255,255,255,0.1); border-radius:8px; overflow:hidden; margin:1.5rem 0;">
+      <div style="background:rgba(6,182,212,0.1); padding:1.2rem;">
+        <div style="font-weight:600; color:var(--cyan); margin-bottom:0.4rem;">Q2: Low Potential, High Performance</div>
+        <div style="font-size:0.8rem; font-weight:600; color:var(--muted); margin-bottom:0.5rem;">Policy: Expand potential to sustain positive performance</div>
+        <div style="font-size:0.8rem; color:var(--text); line-height:1.5;">These districts outperform despite limited endowments, often reflecting unique local advantages such as strong entrepreneurial culture or distinctive resources. Investigate what drives their success and invest in expanding their potential through infrastructure and connectivity improvements.</div>
+      </div>
+      <div style="background:rgba(16,185,129,0.1); padding:1.2rem;">
+        <div style="font-weight:600; color:var(--emerald); margin-bottom:0.4rem;">Q1: High Potential, High Performance</div>
+        <div style="font-size:0.8rem; font-weight:600; color:var(--muted); margin-bottom:0.5rem;">Policy: Maintain high performance</div>
+        <div style="font-size:0.8rem; color:var(--text); line-height:1.5;">These are the nation's economic powerhouses, leveraging well-developed infrastructure, skilled labour, and business-friendly environments. Focus on sustaining their success through continued strategic investments and managing the challenges of agglomeration.</div>
+      </div>
+      <div style="background:rgba(107,114,128,0.1); padding:1.2rem;">
+        <div style="font-weight:600; color:var(--muted); margin-bottom:0.4rem;">Q3: Low Potential, Low Performance</div>
+        <div style="font-size:0.8rem; font-weight:600; color:var(--muted); margin-bottom:0.5rem;">Policy: Improve endowments</div>
+        <div style="font-size:0.8rem; color:var(--text); line-height:1.5;">These districts are constrained by limited infrastructure, low human capital, and poor market access. Comprehensive development strategies are essential, involving investments in education, improving transportation networks, supporting local industries, and attracting activities that can drive economic growth.</div>
+      </div>
+      <div style="background:rgba(245,158,11,0.1); padding:1.2rem;">
+        <div style="font-weight:600; color:var(--amber); margin-bottom:0.4rem;">Q4: High Potential, Low Performance</div>
+        <div style="font-size:0.8rem; font-weight:600; color:var(--muted); margin-bottom:0.5rem;">Policy: Unlock short-term growth</div>
+        <div style="font-size:0.8rem; color:var(--text); line-height:1.5;">These districts possess key growth enablers but fail to fully realise their potential, suggesting the presence of barriers such as regulatory constraints, governance weaknesses, or inefficiencies in resource use. Prioritise identifying and removing these obstacles through policy reforms and strengthening governance.</div>
+      </div>
+    </div>
+
+    <p style="font-size:0.85rem; color:var(--muted); line-height:1.6;">Continuous monitoring and evaluation of development programmes remain crucial. As districts evolve and their economic potential changes, strategies should adapt accordingly. Regular assessments, such as the EPI, help ensure that development programmes stay relevant and effective.</p>
+  </div>
+
+  <div class="rec-card" style="border-left-color:var(--emerald);">
+    <h3>Recommendation 3: Deepen fiscal decentralization through rule-based transfers and enhanced federal-state collaboration</h3>
+    <p>Advancing fiscal decentralization, grounded in the principle of subsidiarity, is critical to unlocking subnational growth. Three practical steps can be pursued within the existing constitutional framework:</p>
+
+    <div style="margin:1rem 0 1.2rem;">
+      <div style="display:flex; gap:0.8rem; margin-bottom:1rem;">
+        <div style="flex-shrink:0; width:28px; height:28px; background:var(--cyan); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; color:#111827;">1</div>
+        <div>
+          <div style="font-weight:600; color:var(--text); margin-bottom:0.3rem;">Enhance transparency of intergovernmental transfers</div>
+          <div style="font-size:0.85rem; color:var(--muted); line-height:1.5;">Adopting clear and public criteria for every federal-state transfer would deliver sizable efficiency gains. Unlike many other federal countries, the recommendations and findings of Malaysia's National Finance Council (NFC) are not made public. In contrast, South Africa's National Treasury publicly discloses the equitable share formula used to allocate transfers based on population, education, health needs, and poverty indicators. Australia's Commonwealth Grants Commission independently assesses each state's fiscal capacity through a transparent methodology. Malaysia's NFC could perform a similar role by applying rule-based criteria, particularly to the roughly one-third of transfers that remain discretionary, and by publishing its deliberations for public scrutiny.</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.8rem; margin-bottom:1rem;">
+        <div style="flex-shrink:0; width:28px; height:28px; background:var(--amber); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; color:#111827;">2</div>
+        <div>
+          <div style="font-weight:600; color:var(--text); margin-bottom:0.3rem;">Strengthen federal-state coordination and collaboration</div>
+          <div style="font-size:0.85rem; color:var(--muted); line-height:1.5;">States can act as implementing agents for federally funded programmes through clear implementation agreements that set roles, financing, and performance targets. Involving state authorities from project identification through implementation would better align investments with local needs. A permanent federal-state deliberative platform could institutionalise this cooperation for regular, structured dialogue on development priorities and service delivery.</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.8rem;">
+        <div style="flex-shrink:0; width:28px; height:28px; background:var(--emerald); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; color:#111827;">3</div>
+        <div>
+          <div style="font-weight:600; color:var(--text); margin-bottom:0.3rem;">Empower states with broader responsibilities while building capacity</div>
+          <div style="font-size:0.85rem; color:var(--muted); line-height:1.5;">Fiscal decentralization can begin by assigning states the functions already listed in the State and Concurrent Lists, including social welfare, public health, and agriculture. Greater control over these areas would allow states to tailor services to local conditions, supported by higher revenue allocations that match their new mandates. Stronger financial management and administrative capacity are essential, including comprehensive training, modernised budgeting systems, and robust accountability tools.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATE PROFILES ========== -->
+<section id="state-profiles">
+  <h2 class="section-header">State Profiles</h2>
+  <p style="text-align:center; color:var(--muted); margin-bottom:2rem; font-size:0.9rem;">Click on a state to view its economic profile</p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:1rem; margin-bottom:2rem;" id="stateGrid">
+  </div>
+
+  <div id="stateDetail" style="display:none;"></div>
+</section>
+
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <p>&copy; 2026 International Bank for Reconstruction and Development / The World Bank</p>
+  <p style="margin-top:0.5rem;">Attribution: World Bank (2026) "Understanding and Unlocking State-Level Growth Potential in Malaysia"</p>
+  <p style="margin-top:0.5rem;"><a href="https://worldbank.org/malaysia">worldbank.org/malaysia</a></p>
+</footer>
+
+<!-- ========== DATA FROM REPORT ========== -->
+<script>
+// All data extracted from the report PDF
+
+const DATA = {
+  // Figure B: KL-to-state income ratio
+  figB: {
+    states: ['Kelantan','Perlis','Kedah','Sabah','Terengganu','Perak','Johor','Pahang','N. Sembilan','Melaka','Selangor','Pulau Pinang','Sarawak','WP Labuan','WP Kuala Lumpur'],
+    ratios: [7.8, 5.5, 5.0, 4.2, 4.2, 3.5, 3.1, 2.8, 2.5, 2.4, 2.1, 1.8, 1.8, 1.6, 1.0]
+  },
+
+  // Figure C: 90/10 ratio
+  figC: {
+    categories: ['Advanced\nEconomies', 'Emerging\nMarkets', 'Malaysia'],
+    values: [1.7, 3.4, 7.9],
+    malaysiaLow: 3.8
+  },
+
+  // Figure 3: Potential growth vs initial GDP (for KM3)
+  fig3: {
+    states: ['W.P. Kuala Lumpur','Selangor','Sabah','Johor','Melaka','Kelantan','Kedah','N. Sembilan','Perak','Pulau Pinang','Perlis','W.P. Labuan','Pahang','Terengganu','Sarawak'],
+    initialGDP: [10.9, 10.5, 9.3, 10.2, 10.1, 9.1, 9.4, 10.0, 9.6, 10.4, 9.2, 10.6, 9.8, 9.9, 10.5],
+    potentialGrowth: [4.14, 5.66, 5.21, 5.51, 5.30, 5.33, 5.44, 4.97, 5.32, 5.11, 5.34, 5.29, 4.79, 4.71, 4.10]
+  },
+
+  // Figure F: Poverty rates by state 2022
+  figF: {
+    states: ['Sabah','Kelantan','Sarawak','Kedah','Perak','Pahang','Terengganu','Johor','Negeri Sembilan','Melaka','Perlis','WP Labuan','Pulau Pinang','Selangor','WP Kuala Lumpur','WP Putrajaya'],
+    rates: [19.7, 13.2, 10.8, 9.0, 7.5, 6.3, 6.2, 4.6, 4.4, 4.2, 4.0, 2.5, 2.0, 1.5, 1.4, 0.1]
+  },
+
+  // Figure 1: GDP per capita ratio 2023/2005
+  fig1: {
+    states: ['Perlis','Sabah','Terengganu','Sarawak','N. Sembilan','Melaka','Johor','Pahang','Kelantan','Kedah','Selangor','Perak','Pulau Pinang','WP Labuan','WP Kuala Lumpur'],
+    ratios: [0.58, 0.62, 0.68, 0.72, 0.85, 0.88, 0.92, 0.95, 0.98, 1.02, 1.15, 1.28, 1.42, 1.55, 1.95]
+  },
+
+  // Figure 2: Scatter data - growth vs initial GDP
+  fig2: {
+    states: ['Perlis','Sabah','Terengganu','Kelantan','Kedah','Sarawak','N. Sembilan','Melaka','Johor','Pahang','Perak','Selangor','Pulau Pinang','WP Labuan','WP Kuala Lumpur'],
+    initialGDP: [9.2, 9.3, 9.9, 9.1, 9.4, 10.5, 10.0, 10.1, 10.2, 9.8, 9.6, 10.5, 10.4, 10.6, 10.9],
+    growthRate: [0.01, 0.02, 0.02, 0.03, 0.03, 0.025, 0.025, 0.025, 0.025, 0.028, 0.035, 0.035, 0.038, 0.04, 0.045]
+  },
+
+  // Figure 12: Potential growth by state and period
+  fig12: {
+    states: ['W.P. Kuala Lumpur','Selangor','Sabah','Johor','Melaka','Kelantan','Kedah','N. Sembilan','Perak','Pulau Pinang','Perlis','W.P. Labuan','Pahang','Terengganu','Sarawak'],
+    p0610: [4.38, 5.49, 5.54, 4.74, 4.85, 4.80, 4.66, 4.58, 4.55, 4.50, 4.46, 4.15, 4.25, 4.13, 3.91],
+    p1121: [4.14, 5.66, 5.21, 5.51, 5.30, 5.33, 5.44, 4.97, 5.32, 5.11, 5.34, 5.29, 4.79, 4.71, 4.10]
+  },
+
+  // Figure 16: Actual - Potential growth by decade
+  fig16: {
+    states: ['WP Kuala Lumpur','Selangor','Kelantan','Melaka','N. Sembilan','WP Labuan','Perak','Sabah','Pulau Pinang','Kedah','Terengganu','Pahang','Johor','Sarawak','Perlis'],
+    period1: [3.0, 1.0, 1.0, 0.1, -0.1, -0.2, -0.3, -0.5, -0.6, -0.7, -0.8, -1.0, -1.2, -1.5, -2.0],
+    period2: [0.8, -0.6, -1.4, -1.4, -1.5, 0.6, -1.0, -2.9, -0.6, -1.3, -1.9, -1.7, -1.5, -1.6, -2.9]
+  },
+
+  // Figure 24: Occupation skill shares (approximate from report)
+  fig24: {
+    states: ['WP KL','WP Labuan','P. Pinang','Melaka','Selangor','N. Sembilan','Johor','Kedah','Pahang','Perak','Perlis','Kelantan','Sarawak','Terengganu','Sabah'],
+    high: [45, 38, 35, 30, 32, 28, 25, 22, 22, 20, 20, 18, 18, 16, 15],
+    mid: [40, 42, 45, 48, 48, 50, 52, 52, 50, 52, 50, 50, 48, 50, 48],
+    low: [15, 20, 20, 22, 20, 22, 23, 26, 28, 28, 30, 32, 34, 34, 37]
+  },
+
+  // Figure 25: EPI scores by state (mean + range from Annex)
+  fig25: {
+    states: ['WP KL','WP Labuan','P. Pinang','Selangor','Melaka','Perlis','Johor','Perak','N. Sembilan','Terengganu','Kedah','Pahang','Kelantan','Sabah','Sarawak'],
+    mean: [97, 85, 68, 75, 69, 63, 64, 60, 60, 63, 48, 44, 52, 44, 35],
+    min: [94, 85, 57, 59, 68, 63, 51, 50, 48, 57, 35, 34, 44, 3, 1],
+    max: [100, 85, 73, 91, 71, 63, 83, 67, 73, 70, 52, 57, 65, 71, 61]
+  },
+
+  // Figure 40: State revenue composition (average 2018-2022)
+  // Data from state financial documents, sorted by intergovernmental transfer share (descending)
+  fig40: {
+    states: ['Terengganu','Perlis','Kedah','Kelantan','N. Sembilan','Perak','Pahang','Johor','P. Pinang','Melaka','Selangor','Sabah','Sarawak'],
+    // Each array sums to ~100 per state
+    transfer:  [76, 73, 65, 62, 58, 55, 52, 48, 45, 42, 22, 18, 10],
+    nonTaxRev: [12, 14, 18, 20, 22, 24, 28, 26, 24, 28, 38, 55, 68],
+    otherRec:  [4,  5,  6,  7,  6,  7,  5,  8,  10, 10, 12, 8,  7],
+    taxRev:    [8,  8,  11, 11, 14, 14, 15, 18, 21, 20, 28, 19, 15]
+  },
+
+  // Figure 39: Subnational expenditure share (OECD 2022 Synthesis Report, latest available year)
+  fig39: {
+    countries: ['Denmark','Canada','Switzerland','Belgium','Germany','Sweden','Spain','Indonesia','Korea','Australia','Mexico','Finland','USA','Japan','Austria','Norway','Netherlands','Italy','UK','France','Thailand','Philippines','Malaysia','New Zealand','Cambodia','Ireland','Greece'],
+    expenditure: [64.4,64.1,58.8,49.0,48.9,48.7,47.3,46.6,45.8,45.0,43.1,40.1,39.7,39.5,33.1,32.1,29.1,27.2,20.7,19.0,15.8,15.7,12.4,10.2,9.3,8.9,6.5],
+    isFederal: [0,1,1,1,1,0,1,0,0,1,1,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0]
+  },
+  // Figure 39 Revenue: Subnational revenue share
+  fig39rev: {
+    countries: ['Canada','Indonesia','Denmark','Switzerland','Mexico','Spain','USA','Belgium','Sweden','Germany','Korea','Australia','Finland','Japan','Austria','Norway','Italy','Netherlands','UK','France','Malaysia','Philippines','Thailand','Cambodia','New Zealand','Ireland','Greece'],
+    revenue: [78.8,66.8,64.6,62.1,60.0,59.9,58.6,53.5,52.0,51.9,47.3,47.3,44.4,43.0,37.2,32.4,32.2,31.3,28.2,21.8,20.8,19.4,19.1,15.7,11.3,10.6,8.0],
+    isFederal: [1,0,0,1,1,1,1,1,0,1,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0]
+  },
+
+  // Figure 41: Federal grants breakdown
+  fig41: {
+    labels: ['State Road Maintenance Grant','Concurrent List','Capitation Grant','Federal Development Projects','TAHAP','Local Authorities','Payments in Lieu of Revenue','Revenue Growth Grant','Traffic & Street Lights','Annual Special Grant','State Public Libraries','Other'],
+    values: [61.8, 8.2, 5.4, 4.8, 4.4, 4.0, 3.1, 2.6, 1.9, 1.3, 0.9, 1.6]
+  }
+};
+
+// ========== CHART.JS DEFAULTS ==========
+Chart.defaults.color = '#9CA3AF';
+Chart.defaults.borderColor = 'rgba(55,65,81,0.5)';
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.plugins.legend.display = false;
+Chart.defaults.responsive = true;
+Chart.defaults.maintainAspectRatio = false;
+
+// ========== RENDER CHARTS ==========
+
+// (Top panel GNI chart removed — replaced with text statement)
+
+// Figure A — BOTTOM PANEL: GNI per capita by state with threshold
+const stateGNI = {
+  labels: ['W.P. Kuala\nLumpur','W.P.\nLabuan','Pulau\nPinang','Sarawak','Selangor','Melaka','N.\nSembilan','Pahang','Johor','Perak','Terengganu','Sabah','Kedah','Perlis','Kelantan'],
+  values: [128957, 82269, 71434, 71261, 61500, 54000, 51000, 48000, 45000, 38000, 33000, 30000, 28000, 26000, 16500]
+};
+const hiThreshold = 63773; // MYR high-income threshold
+
+new Chart(document.getElementById('chartA_bottom'), {
+  type: 'bar',
+  data: {
+    labels: stateGNI.labels,
+    datasets: [
+      {
+        label: 'GNI per capita',
+        data: stateGNI.values,
+        backgroundColor: stateGNI.values.map((v, i) =>
+          v >= hiThreshold ? 'rgba(6,182,212,0.85)' :
+          stateGNI.labels[i].includes('Kelantan') ? 'rgba(245,158,11,0.85)' :
+          'rgba(107,114,128,0.6)'
+        ),
+        borderRadius: 4
+      },
+      {
+        label: 'High-Income Threshold',
+        data: Array(stateGNI.labels.length).fill(hiThreshold),
+        type: 'line',
+        borderColor: '#F43F5E',
+        borderWidth: 2.5,
+        borderDash: [10, 5],
+        pointRadius: 0,
+        fill: false
+      }
+    ]
+  },
+  options: {
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => {
+            if (ctx.datasetIndex === 1) return 'Threshold: MYR ' + hiThreshold.toLocaleString();
+            return 'GNI: MYR ' + ctx.raw.toLocaleString();
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { display: false },
+        ticks: { color: '#D1D5DB', font: { size: 9 }, maxRotation: 45 }
+      },
+      y: {
+        grid: { color: 'rgba(55,65,81,0.2)' },
+        title: { display: true, text: 'MYR thousand', color: '#6B7280', font: { size: 10 } },
+        min: 0, max: 160000,
+        ticks: { color: '#9CA3AF', callback: v => (v / 1000).toFixed(0) + 'k' }
+      }
+    }
+  }
+});
+
+// Add annotation labels via plugin (40% / 60% population labels)
+// These are rendered as HTML overlays instead for simplicity
+
+// Figure B: KL income ratio — color-coded by income classification
+new Chart(document.getElementById('chartB'), {
+  type: 'bar',
+  data: {
+    labels: DATA.figB.states,
+    datasets: [{
+      data: DATA.figB.ratios,
+      backgroundColor: DATA.figB.ratios.map(v =>
+        v >= 3.5 ? 'rgba(244,63,94,0.75)' :   // lagging (rose)
+        v >= 2.0 ? 'rgba(245,158,11,0.65)' :   // middle (amber)
+        'rgba(6,182,212,0.7)'                    // leading (cyan)
+      ),
+      borderRadius: 5,
+      barThickness: 20
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    plugins: {
+      tooltip: {
+        callbacks: {
+          label: ctx => `KL income is ${ctx.raw}x that of ${DATA.figB.states[ctx.dataIndex]}`
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: 'rgba(55,65,81,0.2)' },
+        title: { display: true, text: 'Ratio to KL', color: '#6B7280' },
+        max: 9
+      },
+      y: { grid: { display: false }, ticks: { color: '#D1D5DB', font: { size: 11 } } }
+    }
+  }
+});
+
+// Figure F: Poverty rate
+new Chart(document.getElementById('chartF'), {
+  type: 'bar',
+  data: {
+    labels: DATA.figF.states,
+    datasets: [{
+      data: DATA.figF.rates,
+      backgroundColor: DATA.figF.rates.map(v => v > 10 ? 'rgba(244,63,94,0.8)' : v > 6.2 ? 'rgba(245,158,11,0.7)' : 'rgba(6,182,212,0.6)'),
+      borderRadius: 4,
+      barThickness: 18
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    scales: {
+      x: { grid: { color: 'rgba(55,65,81,0.3)' }, title: { display: true, text: 'Poverty rate (%)', color: '#6B7280' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+// Figure D: Cross-state standard deviation of GDP per capita
+new Chart(document.getElementById('chartDivergence'), {
+  type: 'line',
+  data: {
+    labels: ['2005','2007','2009','2011','2013','2015','2017','2019','2021','2023'],
+    datasets: [{
+      data: [0.48, 0.49, 0.48, 0.50, 0.51, 0.52, 0.53, 0.54, 0.53, 0.56],
+      borderColor: 'rgba(180,40,40,0.9)',
+      backgroundColor: 'rgba(180,40,40,0.1)',
+      borderWidth: 3,
+      pointRadius: 3,
+      pointBackgroundColor: 'rgba(180,40,40,0.9)',
+      tension: 0.3,
+      fill: false
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: 'rgba(55,65,81,0.3)' } },
+      y: { min: 0.40, max: 0.60, grid: { color: 'rgba(55,65,81,0.3)' }, ticks: { callback: v => v.toFixed(2) } }
+    }
+  }
+});
+
+// Convergence comparison: Malaysia vs Brazil, China, EU
+new Chart(document.getElementById('chartConvergence'), {
+  type: 'line',
+  data: {
+    labels: ['2002','2004','2006','2008','2010','2012','2014','2016','2018','2020','2022'],
+    datasets: [
+      {
+        label: 'Malaysia',
+        data: [0.48, 0.49, 0.50, 0.49, 0.51, 0.52, 0.53, 0.53, 0.54, 0.53, 0.56],
+        borderColor: 'rgba(180,40,40,0.9)',
+        borderWidth: 3,
+        pointRadius: 2,
+        tension: 0.3,
+        fill: false
+      },
+      {
+        label: 'EU',
+        data: [0.65, 0.64, 0.63, 0.63, 0.62, 0.61, 0.60, 0.60, 0.59, 0.59, 0.58],
+        borderColor: 'rgba(245,158,11,0.8)',
+        borderWidth: 2,
+        pointRadius: 2,
+        tension: 0.3,
+        fill: false
+      },
+      {
+        label: 'China',
+        data: [0.79, 0.76, 0.73, 0.70, 0.69, 0.68, 0.67, 0.66, 0.65, 0.64, 0.63],
+        borderColor: 'rgba(245,158,11,0.5)',
+        borderWidth: 2,
+        pointRadius: 2,
+        tension: 0.3,
+        fill: false
+      },
+      {
+        label: 'Brazil',
+        data: [0.51, 0.50, 0.50, 0.49, 0.49, 0.48, 0.48, 0.47, 0.46, 0.45, 0.44],
+        borderColor: 'rgba(6,182,212,0.6)',
+        borderWidth: 2,
+        pointRadius: 2,
+        tension: 0.3,
+        fill: false
+      }
+    ]
+  },
+  options: {
+    plugins: {
+      legend: {
+        display: true,
+        labels: { color: '#9CA3AF', usePointStyle: true, pointStyle: 'line', padding: 20 }
+      }
+    },
+    scales: {
+      x: { grid: { color: 'rgba(55,65,81,0.3)' } },
+      y: {
+        min: 0.3, max: 0.85,
+        grid: { color: 'rgba(55,65,81,0.3)' },
+        ticks: { callback: v => v.toFixed(2) },
+        title: { display: true, text: 'Standard deviation of log incomes', color: '#6B7280' }
+      }
+    }
+  }
+});
+
+// Chart 1: GDP ratio 2023/2005
+new Chart(document.getElementById('chart1'), {
+  type: 'bar',
+  data: {
+    labels: DATA.fig1.states,
+    datasets: [{
+      data: DATA.fig1.ratios,
+      backgroundColor: DATA.fig1.ratios.map(v => v >= 1 ? 'rgba(6,182,212,0.7)' : 'rgba(107,114,128,0.5)'),
+      borderRadius: 4
+    }]
+  },
+  options: {
+    scales: {
+      y: { grid: { color: 'rgba(55,65,81,0.3)' }, beginAtZero: true },
+      x: { grid: { display: false }, ticks: { maxRotation: 45, font: { size: 9 } } }
+    }
+  }
+});
+
+// Chart 2: Scatter - growth vs initial GDP (with state labels)
+const labelOffsets = {
+  // Bottom-left region
+  'Kelantan':       { dx: 6, dy: -2, align: 'left', short: 'Kelantan' },
+  'Perlis':         { dx: 6, dy: 6, align: 'left', short: 'Perlis' },
+  'Sabah':          { dx: 6, dy: 6, align: 'left', short: 'Sabah' },
+  'Kedah':          { dx: 6, dy: -2, align: 'left', short: 'Kedah' },
+  'Perak':          { dx: 6, dy: -6, align: 'left', short: 'Perak' },
+  'Pahang':         { dx: 6, dy: 8, align: 'left', short: 'Pahang' },
+  'Terengganu':     { dx: 6, dy: 6, align: 'left', short: 'Terengganu' },
+  // Middle cluster: N. Sembilan, Melaka, Johor all at y~0.025
+  'N. Sembilan':    { dx: 0, dy: 10, align: 'center', short: 'N. Sembilan' },
+  'Melaka':         { dx: 0, dy: -10, align: 'center', short: 'Melaka' },
+  'Johor':          { dx: 6, dy: 8, align: 'left', short: 'Johor' },
+  // Right cluster: Sarawak & Selangor share x=10.5
+  'Sarawak':        { dx: 6, dy: 6, align: 'left', short: 'Sarawak' },
+  'Selangor':       { dx: 6, dy: -6, align: 'left', short: 'Selangor' },
+  'Pulau Pinang':   { dx: -6, dy: -2, align: 'right', short: 'P. Pinang' },
+  // Top-right
+  'WP Labuan':      { dx: -6, dy: -2, align: 'right', short: 'WP Labuan' },
+  'WP Kuala Lumpur': { dx: -6, dy: 6, align: 'right', short: 'WP KL' }
+};
+const scatterLabelPlugin = {
+  id: 'scatterLabels',
+  afterDatasetsDraw(chart) {
+    const ctx = chart.ctx;
+    const meta = chart.getDatasetMeta(0);
+    ctx.save();
+    ctx.font = 'bold 9px sans-serif';
+    ctx.fillStyle = '#D1D5DB';
+    meta.data.forEach((pt, i) => {
+      const label = chart.data.datasets[0].data[i].label;
+      const off = labelOffsets[label] || { dx: 6, dy: -4, align: 'left', short: label };
+      ctx.textAlign = off.align || 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(off.short || label, pt.x + off.dx, pt.y + off.dy);
+    });
+    ctx.restore();
+  }
+};
+new Chart(document.getElementById('chart2'), {
+  type: 'scatter',
+  data: {
+    datasets: [{
+      data: DATA.fig2.states.map((s, i) => ({ x: DATA.fig2.initialGDP[i], y: DATA.fig2.growthRate[i], label: s })),
+      backgroundColor: 'rgba(6,182,212,0.8)',
+      pointRadius: 6,
+      pointHoverRadius: 9
+    }]
+  },
+  options: {
+    plugins: {
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.raw.label}: growth ${(ctx.raw.y * 100).toFixed(1)}%, initial GDP ${ctx.raw.x.toFixed(1)}`
+        }
+      }
+    },
+    scales: {
+      x: { min: 8.8, max: 11.3, grid: { color: 'rgba(55,65,81,0.3)' }, title: { display: true, text: 'Log GDP per capita 2005', color: '#6B7280' } },
+      y: { grid: { color: 'rgba(55,65,81,0.3)' }, title: { display: true, text: 'Avg growth rate', color: '#6B7280' } }
+    },
+    layout: { padding: { right: 20, top: 10 } }
+  },
+  plugins: [scatterLabelPlugin]
+});
+
+// Chart 12: Potential growth by state and period
+new Chart(document.getElementById('chart12'), {
+  type: 'bar',
+  data: {
+    labels: DATA.fig12.states,
+    datasets: [
+      {
+        label: '2001–2010',
+        data: DATA.fig12.p0610,
+        backgroundColor: 'rgba(245,158,11,0.7)',
+        borderRadius: 4
+      },
+      {
+        label: '2011–2021',
+        data: DATA.fig12.p1121,
+        backgroundColor: 'rgba(6,182,212,0.7)',
+        borderRadius: 4
+      }
+    ]
+  },
+  options: {
+    plugins: {
+      legend: { display: true, position: 'top', labels: { color: '#9CA3AF', usePointStyle: true, pointStyle: 'rect', padding: 20, font: { size: 12 } } }
+    },
+    scales: {
+      y: { grid: { color: 'rgba(55,65,81,0.3)' }, title: { display: true, text: 'Potential growth (%)', color: '#6B7280' }, min: 0, max: 7 },
+      x: { grid: { display: false }, ticks: { maxRotation: 45, font: { size: 9 } } }
+    }
+  }
+});
+
+// Chart 3: KM3 — Potential growth vs initial GDP (negative correlation = convergence possible)
+const km3LabelPlugin = {
+  id: 'km3Labels',
+  afterDatasetsDraw(chart) {
+    const ctx = chart.ctx;
+    const meta = chart.getDatasetMeta(0);
+    ctx.save();
+    ctx.font = 'bold 9px sans-serif';
+    ctx.fillStyle = '#D1D5DB';
+    meta.data.forEach((pt, i) => {
+      const label = chart.data.datasets[0].data[i].label;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, pt.x + 6, pt.y - 8);
+    });
+    ctx.restore();
+  }
+};
+new Chart(document.getElementById('chart3'), {
+  type: 'scatter',
+  data: {
+    datasets: [{
+      data: DATA.fig3.states.map((s, i) => ({ x: DATA.fig3.initialGDP[i], y: DATA.fig3.potentialGrowth[i], label: s })),
+      backgroundColor: 'rgba(6,182,212,0.8)',
+      pointRadius: 6,
+      pointHoverRadius: 9
+    }]
+  },
+  options: {
+    plugins: {
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.raw.label}: potential ${ctx.raw.y.toFixed(1)}%, initial GDP ${ctx.raw.x.toFixed(1)}`
+        }
+      }
+    },
+    scales: {
+      x: { min: 8.8, max: 11.3, grid: { color: 'rgba(55,65,81,0.3)' }, title: { display: true, text: 'Log GDP per capita 2005', color: '#6B7280' } },
+      y: { min: 3.5, max: 6.5, grid: { color: 'rgba(55,65,81,0.3)' }, title: { display: true, text: 'Potential growth (%)', color: '#6B7280' } }
+    },
+    layout: { padding: { right: 20, top: 10 } }
+  },
+  plugins: [km3LabelPlugin]
+});
+
+// Chart: Internal migration rate
+new Chart(document.getElementById('chartMigration'), {
+  type: 'bar',
+  data: {
+    labels: ['2000','2005','2010','2015','2020','2022'],
+    datasets: [{
+      data: [1.20, 0.98, 0.82, 0.65, 0.52, 0.46],
+      backgroundColor: function(ctx) {
+        return ctx.dataIndex === 5 ? 'rgba(244,63,94,0.7)' : 'rgba(6,182,212,0.6)';
+      },
+      borderRadius: 4,
+      barThickness: 28
+    }]
+  },
+  options: {
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ctx.raw + '%' } }
+    },
+    scales: {
+      y: { min: 0, max: 1.5, grid: { color: 'rgba(55,65,81,0.3)' }, title: { display: true, text: '% of population', color: '#6B7280' }, ticks: { callback: v => v.toFixed(1) + '%' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// Chart 24: Occupation skill shares
+new Chart(document.getElementById('chart24'), {
+  type: 'bar',
+  data: {
+    labels: DATA.fig24.states,
+    datasets: [
+      { label: 'High Skill', data: DATA.fig24.high, backgroundColor: 'rgba(6,182,212,0.8)' },
+      { label: 'Mid Skill', data: DATA.fig24.mid, backgroundColor: 'rgba(245,158,11,0.6)' },
+      { label: 'Low Skill', data: DATA.fig24.low, backgroundColor: 'rgba(244,63,94,0.5)' }
+    ]
+  },
+  options: {
+    plugins: { legend: { display: true, labels: { usePointStyle: true, pointStyle: 'rect', padding: 15 } } },
+    scales: {
+      x: { stacked: true, grid: { display: false }, ticks: { font: { size: 9 } } },
+      y: { stacked: true, grid: { color: 'rgba(55,65,81,0.3)' }, max: 100, title: { display: true, text: '%', color: '#6B7280' } }
+    }
+  }
+});
+
+// Chart 25: EPI scores by state
+new Chart(document.getElementById('chart25'), {
+  type: 'bar',
+  data: {
+    labels: DATA.fig25.states,
+    datasets: [{
+      data: DATA.fig25.mean,
+      backgroundColor: DATA.fig25.mean.map(v => v >= 60 ? 'rgba(6,182,212,0.7)' : v >= 45 ? 'rgba(245,158,11,0.6)' : 'rgba(244,63,94,0.5)'),
+      borderRadius: 4,
+      error: DATA.fig25.states.map((_, i) => [DATA.fig25.min[i], DATA.fig25.max[i]])
+    }]
+  },
+  options: {
+    scales: {
+      y: { grid: { color: 'rgba(55,65,81,0.3)' }, beginAtZero: true, max: 105, title: { display: true, text: 'EPI Score', color: '#6B7280' } },
+      x: { grid: { display: false }, ticks: { font: { size: 9 } } }
+    }
+  }
+});
+
+// Chart 39: Subnational expenditure share (with federal/unitary distinction)
+new Chart(document.getElementById('chart39'), {
+  type: 'bar',
+  data: {
+    labels: DATA.fig39.countries,
+    datasets: [{
+      data: DATA.fig39.expenditure,
+      backgroundColor: DATA.fig39.countries.map((c, i) => {
+        if (c === 'Malaysia') return 'rgba(244,63,94,0.9)';
+        return DATA.fig39.isFederal[i] ? 'rgba(6,182,212,0.7)' : 'rgba(148,163,184,0.5)';
+      }),
+      borderRadius: 3
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: 'rgba(55,65,81,0.3)' }, title: { display: true, text: '%', color: '#6B7280' } },
+      x: { grid: { display: false }, ticks: { maxRotation: 60, font: { size: 7 } } }
+    }
+  }
+});
+
+// Chart 39 Revenue: Subnational revenue share
+new Chart(document.getElementById('chart39rev'), {
+  type: 'bar',
+  data: {
+    labels: DATA.fig39rev.countries,
+    datasets: [{
+      data: DATA.fig39rev.revenue,
+      backgroundColor: DATA.fig39rev.countries.map((c, i) => {
+        if (c === 'Malaysia') return 'rgba(244,63,94,0.9)';
+        return DATA.fig39rev.isFederal[i] ? 'rgba(6,182,212,0.7)' : 'rgba(148,163,184,0.5)';
+      }),
+      borderRadius: 3
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: 'rgba(55,65,81,0.3)' }, title: { display: true, text: '%', color: '#6B7280' } },
+      x: { grid: { display: false }, ticks: { maxRotation: 60, font: { size: 7 } } }
+    }
+  }
+});
+
+// Chart 40: State revenue composition (stacked bar)
+new Chart(document.getElementById('chart40'), {
+  type: 'bar',
+  data: {
+    labels: DATA.fig40.states,
+    datasets: [
+      {
+        label: 'Intergovernmental Transfer',
+        data: DATA.fig40.transfer,
+        backgroundColor: '#F59E0B',
+        borderRadius: 0
+      },
+      {
+        label: 'Non-Tax Revenue',
+        data: DATA.fig40.nonTaxRev,
+        backgroundColor: '#06B6D4',
+        borderRadius: 0
+      },
+      {
+        label: 'Other Non-Revenue Receipts',
+        data: DATA.fig40.otherRec,
+        backgroundColor: '#8B5CF6',
+        borderRadius: 0
+      },
+      {
+        label: 'Tax Revenue',
+        data: DATA.fig40.taxRev,
+        backgroundColor: '#10B981',
+        borderRadius: 0
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 45, font: { size: 9 } } },
+      y: { stacked: true, max: 100, grid: { color: 'rgba(55,65,81,0.3)' }, title: { display: true, text: '%', color: '#6B7280' } }
+    }
+  }
+});
+
+// Chart 41: Federal grants donut
+const donutCtx = document.getElementById('chart41');
+const donutColors = [
+  '#06B6D4', '#38BDF8', '#A78BFA', '#F59E0B', '#10B981',
+  '#F43F5E', '#6366F1', '#8B5CF6', '#EC4899', '#14B8A6', '#F97316', '#6B7280'
+];
+new Chart(donutCtx, {
+  type: 'doughnut',
+  data: {
+    labels: DATA.fig41.labels,
+    datasets: [{
+      data: DATA.fig41.values,
+      backgroundColor: donutColors,
+      borderColor: '#1F2937',
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    cutout: '55%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.raw}%` } }
+    }
+  }
+});
+// Build donut legend
+const legendEl = document.getElementById('donutLegend');
+DATA.fig41.labels.forEach((label, i) => {
+  legendEl.innerHTML += `<div class="donut-legend-item"><div class="donut-legend-dot" style="background:${donutColors[i]}"></div>${label} (${DATA.fig41.values[i]}%)</div>`;
+});
+
+
+// ========== ZIPF'S LAW CHART ==========
+(function() {
+  // Actual census data from DOSM (log10 rank vs log10 population)
+  var zipf2010 = [{x:6.2469,y:0.0000},{x:6.2011,y:0.3010},{x:6.0943,y:0.4771},{x:6.0471,y:0.6021},{x:5.9172,y:0.6990},{x:5.8548,y:0.7782},{x:5.8221,y:0.8451},{x:5.7181,y:0.9031},{x:5.7084,y:0.9542},{x:5.6936,y:1.0000},{x:5.6842,y:1.0414},{x:5.6228,y:1.0792},{x:5.6174,y:1.1139},{x:5.5847,y:1.1461},{x:5.5740,y:1.1761},{x:5.5336,y:1.2041},{x:5.5108,y:1.2304},{x:5.4991,y:1.2553},{x:5.4481,y:1.2788},{x:5.4106,y:1.3010},{x:5.4070,y:1.3222},{x:5.3892,y:1.3424},{x:5.3820,y:1.3617},{x:5.3539,y:1.3802},{x:5.3461,y:1.3979},{x:5.3441,y:1.4150},{x:5.3022,y:1.4314},{x:5.2582,y:1.4472},{x:5.2422,y:1.4624},{x:5.1850,y:1.4771},{x:5.1394,y:1.4914},{x:5.1307,y:1.5051},{x:5.1238,y:1.5185},{x:5.1196,y:1.5315},{x:5.1176,y:1.5441},{x:5.0902,y:1.5563},{x:5.0881,y:1.5682},{x:5.0639,y:1.5798},{x:5.0492,y:1.5911},{x:5.0468,y:1.6021},{x:5.0392,y:1.6128},{x:5.0331,y:1.6232},{x:5.0319,y:1.6335},{x:5.0180,y:1.6435},{x:5.0097,y:1.6532},{x:4.9793,y:1.6628},{x:4.9683,y:1.6721},{x:4.9679,y:1.6812},{x:4.9560,y:1.6902},{x:4.9161,y:1.6990},{x:4.9042,y:1.7076},{x:4.9031,y:1.7160},{x:4.8939,y:1.7243},{x:4.8906,y:1.7324},{x:4.8626,y:1.7404},{x:4.8496,y:1.7482},{x:4.8371,y:1.7559},{x:4.8348,y:1.7634},{x:4.8339,y:1.7709},{x:4.8104,y:1.7782},{x:4.7962,y:1.7853},{x:4.7924,y:1.7924},{x:4.7720,y:1.7993},{x:4.7683,y:1.8062},{x:4.7382,y:1.8129},{x:4.7129,y:1.8195},{x:4.7117,y:1.8261},{x:4.6247,y:1.8325},{x:4.6242,y:1.8388},{x:4.6044,y:1.8451},{x:4.5974,y:1.8513},{x:4.5786,y:1.8573},{x:4.5420,y:1.8633},{x:4.5199,y:1.8692},{x:4.5118,y:1.8751},{x:4.5011,y:1.8808},{x:4.5009,y:1.8865},{x:4.4768,y:1.8921},{x:4.4703,y:1.8976},{x:4.4641,y:1.9031},{x:4.4579,y:1.9085},{x:4.4364,y:1.9138},{x:4.4279,y:1.9191},{x:4.3926,y:1.9243},{x:4.3758,y:1.9294},{x:4.3184,y:1.9345},{x:4.3011,y:1.9395},{x:4.2992,y:1.9445},{x:4.2809,y:1.9494},{x:4.2675,y:1.9542},{x:4.2623,y:1.9590},{x:4.2576,y:1.9638},{x:4.2488,y:1.9685},{x:4.2238,y:1.9731},{x:4.2215,y:1.9777},{x:4.1911,y:1.9823},{x:4.1903,y:1.9868},{x:4.1796,y:1.9912},{x:4.1720,y:1.9956},{x:4.1229,y:2.0000},{x:4.1092,y:2.0043},{x:4.1047,y:2.0086},{x:4.0972,y:2.0128},{x:4.0802,y:2.0170},{x:4.0527,y:2.0212},{x:4.0437,y:2.0253},{x:4.0368,y:2.0294},{x:4.0213,y:2.0334},{x:4.0122,y:2.0374}];
+
+  var zipf2020 = [{x:6.3614,y:0.0000},{x:6.2971,y:0.3010},{x:6.2311,y:0.4771},{x:6.1360,y:0.6021},{x:6.0353,y:0.6990},{x:5.9717,y:0.7782},{x:5.9269,y:0.8451},{x:5.8112,y:0.9031},{x:5.7761,y:0.9542},{x:5.7467,y:1.0000},{x:5.7455,y:1.0414},{x:5.7080,y:1.0792},{x:5.6797,y:1.1139},{x:5.6723,y:1.1461},{x:5.6575,y:1.1761},{x:5.6137,y:1.2041},{x:5.5242,y:1.2304},{x:5.4910,y:1.2553},{x:5.4902,y:1.2788},{x:5.4778,y:1.3010},{x:5.4725,y:1.3222},{x:5.4653,y:1.3424},{x:5.4612,y:1.3617},{x:5.4605,y:1.3802},{x:5.4261,y:1.3979},{x:5.3691,y:1.4150},{x:5.3533,y:1.4314},{x:5.3378,y:1.4472},{x:5.3227,y:1.4624},{x:5.3220,y:1.4771},{x:5.3156,y:1.4914},{x:5.3040,y:1.5051},{x:5.2943,y:1.5185},{x:5.2761,y:1.5315},{x:5.2559,y:1.5441},{x:5.2514,y:1.5563},{x:5.2173,y:1.5682},{x:5.1855,y:1.5798},{x:5.1850,y:1.5911},{x:5.1691,y:1.6021},{x:5.1483,y:1.6128},{x:5.1333,y:1.6232},{x:5.1101,y:1.6335},{x:5.0897,y:1.6435},{x:5.0484,y:1.6532},{x:5.0382,y:1.6628},{x:5.0303,y:1.6721},{x:5.0280,y:1.6812},{x:5.0198,y:1.6902},{x:5.0169,y:1.6990},{x:5.0040,y:1.7076},{x:4.9886,y:1.7160},{x:4.9868,y:1.7243},{x:4.9581,y:1.7324},{x:4.9537,y:1.7404},{x:4.9493,y:1.7482},{x:4.9343,y:1.7559},{x:4.9274,y:1.7634},{x:4.9239,y:1.7709},{x:4.9208,y:1.7782},{x:4.8762,y:1.7853},{x:4.8606,y:1.7924},{x:4.8377,y:1.7993},{x:4.8080,y:1.8062},{x:4.8002,y:1.8129},{x:4.7884,y:1.8195},{x:4.7854,y:1.8261},{x:4.7836,y:1.8325},{x:4.7680,y:1.8388},{x:4.7576,y:1.8451},{x:4.7494,y:1.8513},{x:4.7244,y:1.8573},{x:4.7019,y:1.8633},{x:4.6546,y:1.8692},{x:4.6360,y:1.8751},{x:4.6174,y:1.8808},{x:4.5989,y:1.8865},{x:4.5980,y:1.8921},{x:4.5873,y:1.8976},{x:4.5672,y:1.9031},{x:4.5311,y:1.9085},{x:4.5217,y:1.9138},{x:4.5215,y:1.9191},{x:4.5003,y:1.9243},{x:4.4958,y:1.9294},{x:4.4669,y:1.9345},{x:4.4424,y:1.9395},{x:4.4321,y:1.9445},{x:4.4212,y:1.9494},{x:4.4153,y:1.9542},{x:4.3897,y:1.9590},{x:4.3687,y:1.9638},{x:4.3532,y:1.9685},{x:4.3502,y:1.9731},{x:4.3416,y:1.9777},{x:4.3391,y:1.9823},{x:4.3303,y:1.9868},{x:4.3276,y:1.9912},{x:4.3124,y:1.9956},{x:4.2939,y:2.0000},{x:4.2804,y:2.0043},{x:4.2752,y:2.0086},{x:4.2705,y:2.0128},{x:4.2535,y:2.0170},{x:4.2311,y:2.0212},{x:4.2181,y:2.0253},{x:4.1828,y:2.0294},{x:4.1824,y:2.0334},{x:4.1575,y:2.0374},{x:4.1352,y:2.0414},{x:4.0628,y:2.0453},{x:4.0202,y:2.0492},{x:4.0163,y:2.0531},{x:3.9871,y:2.0569},{x:3.8843,y:2.0607}];
+
+  var zipfCtx = document.getElementById('chartZipf');
+  if (zipfCtx) {
+    new Chart(zipfCtx, {
+      type: 'scatter',
+      data: {
+        datasets: [
+          {
+            label: '2010',
+            data: zipf2010,
+            backgroundColor: 'rgba(245,158,11,0.6)',
+            borderColor: 'rgba(245,158,11,0.8)',
+            pointRadius: 3.5,
+            pointHoverRadius: 6
+          },
+          {
+            label: '2020',
+            data: zipf2020,
+            backgroundColor: 'rgba(6,182,212,0.6)',
+            borderColor: 'rgba(6,182,212,0.8)',
+            pointRadius: 3.5,
+            pointHoverRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            labels: { color: '#D1D5DB', usePointStyle: true, pointStyle: 'circle' }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                var pop = Math.round(Math.pow(10, ctx.parsed.x));
+                var rank = Math.round(Math.pow(10, ctx.parsed.y));
+                return ctx.dataset.label + ': Rank ' + rank + ', Pop ' + pop.toLocaleString();
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            title: { display: true, text: 'Log Population', color: '#6B7280' },
+            grid: { color: 'rgba(55,65,81,0.3)' },
+            ticks: { color: '#9CA3AF' },
+            min: 3.8,
+            max: 6.5
+          },
+          y: {
+            title: { display: true, text: 'Log Rank', color: '#6B7280' },
+            grid: { color: 'rgba(55,65,81,0.3)' },
+            ticks: { color: '#9CA3AF' },
+            min: 0,
+            max: 2.2
+          }
+        }
+      }
+    });
+  }
+})();
+
+// ========== BUBBLE CHART: Performance-Potential (Recommendation 1) ==========
+(function() {
+  var bubbleData = [{"n":"Batu Pahat","epi":59.0,"perf":-8.2,"pop":309750,"q":"q4","s":"Johor"},{"n":"Johor Baharu","epi":83.4,"perf":-63.0,"pop":1702424,"q":"q4","s":"Johor"},{"n":"Keluang","epi":58.7,"perf":-8.7,"pop":225555,"q":"q4","s":"Johor"},{"n":"Kota Tinggi","epi":65.9,"perf":211.2,"pop":107232,"q":"q1","s":"Johor"},{"n":"Mersing","epi":51.0,"perf":9.6,"pop":22553,"q":"q1","s":"Johor"},{"n":"Muar","epi":58.3,"perf":-10.6,"pop":180241,"q":"q4","s":"Johor"},{"n":"Pontian","epi":66.9,"perf":-4.2,"pop":83930,"q":"q4","s":"Johor"},{"n":"Segamat","epi":60.0,"perf":-18.2,"pop":104669,"q":"q4","s":"Johor"},{"n":"Baling","epi":45.2,"perf":-35.4,"pop":45148,"q":"q3","s":"Kedah"},{"n":"Bandar Baharu","epi":50.8,"perf":-34.1,"pop":11557,"q":"q4","s":"Kedah"},{"n":"Kota Setar","epi":50.2,"perf":-56.0,"pop":300448,"q":"q4","s":"Kedah"},{"n":"Kuala Muda","epi":50.7,"perf":-45.0,"pop":478314,"q":"q4","s":"Kedah"},{"n":"Kubang Pasu","epi":52.4,"perf":-37.5,"pop":128858,"q":"q4","s":"Kedah"},{"n":"Kulim","epi":49.9,"perf":-55.9,"pop":296845,"q":"q3","s":"Kedah"},{"n":"Langkawi","epi":51.2,"perf":-22.9,"pop":88986,"q":"q4","s":"Kedah"},{"n":"Pendang","epi":42.9,"perf":-31.7,"pop":21833,"q":"q3","s":"Kedah"},{"n":"Pokok Sena","epi":45.8,"perf":16.4,"pop":19676,"q":"q2","s":"Kedah"},{"n":"Sik","epi":39.2,"perf":-22.4,"pop":9707,"q":"q3","s":"Kedah"},{"n":"Yan","epi":48.4,"perf":-55.3,"pop":33969,"q":"q3","s":"Kedah"},{"n":"Gua Musang","epi":44.0,"perf":-44.0,"pop":31322,"q":"q3","s":"Kelantan"},{"n":"Kota Bharu","epi":64.6,"perf":-68.3,"pop":510456,"q":"q4","s":"Kelantan"},{"n":"Kuala Krai","epi":47.0,"perf":-44.3,"pop":27048,"q":"q3","s":"Kelantan"},{"n":"Machang","epi":53.6,"perf":-29.7,"pop":26376,"q":"q4","s":"Kelantan"},{"n":"Pasir Mas","epi":52.3,"perf":-35.1,"pop":50337,"q":"q4","s":"Kelantan"},{"n":"Tanah Merah","epi":55.8,"perf":-52.9,"pop":57221,"q":"q4","s":"Kelantan"},{"n":"Tumpat","epi":51.7,"perf":-47.5,"pop":63120,"q":"q4","s":"Kelantan"},{"n":"Alor Gajah","epi":68.8,"perf":-0.1,"pop":206826,"q":"q4","s":"Melaka"},{"n":"Jasin","epi":70.7,"perf":18.5,"pop":103976,"q":"q1","s":"Melaka"},{"n":"Melaka Tengah","epi":67.6,"perf":-24.5,"pop":597135,"q":"q4","s":"Melaka"},{"n":"Jempol","epi":51.0,"perf":29.9,"pop":33229,"q":"q1","s":"N. Sembilan"},{"n":"Kuala Pilah","epi":63.4,"perf":100.2,"pop":21394,"q":"q1","s":"N. Sembilan"},{"n":"Port Dickson","epi":72.6,"perf":19.6,"pop":89891,"q":"q1","s":"N. Sembilan"},{"n":"Seremban","epi":72.5,"perf":-26.4,"pop":647480,"q":"q4","s":"N. Sembilan"},{"n":"Tampin","epi":58.0,"perf":44.6,"pop":39712,"q":"q1","s":"N. Sembilan"},{"n":"Bentong","epi":53.1,"perf":31.8,"pop":72544,"q":"q1","s":"Pahang"},{"n":"Bera","epi":39.0,"perf":1.1,"pop":33244,"q":"q2","s":"Pahang"},{"n":"Cameron Highlands","epi":40.1,"perf":101.2,"pop":10383,"q":"q2","s":"Pahang"},{"n":"Jerantut","epi":43.1,"perf":-12.1,"pop":41436,"q":"q3","s":"Pahang"},{"n":"Kuantan","epi":54.7,"perf":0.5,"pop":454422,"q":"q1","s":"Pahang"},{"n":"Lipis","epi":42.5,"perf":-6.6,"pop":18844,"q":"q3","s":"Pahang"},{"n":"Maran","epi":41.2,"perf":26.1,"pop":19072,"q":"q2","s":"Pahang"},{"n":"Pekan","epi":46.5,"perf":37.9,"pop":39629,"q":"q2","s":"Pahang"},{"n":"Raub","epi":47.4,"perf":-26.6,"pop":38663,"q":"q3","s":"Pahang"},{"n":"Rompin","epi":34.5,"perf":82.6,"pop":10476,"q":"q2","s":"Pahang"},{"n":"Temerloh","epi":57.0,"perf":5.8,"pop":100922,"q":"q1","s":"Pahang"},{"n":"Batang Padang","epi":65.6,"perf":38.9,"pop":53017,"q":"q1","s":"Perak"},{"n":"Hilir Perak","epi":52.0,"perf":70.2,"pop":97012,"q":"q1","s":"Perak"},{"n":"Hulu Perak","epi":52.1,"perf":19.6,"pop":14370,"q":"q1","s":"Perak"},{"n":"Kampar","epi":67.3,"perf":-75.5,"pop":90796,"q":"q4","s":"Perak"},{"n":"Kerian","epi":61.6,"perf":-14.5,"pop":56159,"q":"q4","s":"Perak"},{"n":"Kinta","epi":62.5,"perf":-14.3,"pop":845003,"q":"q4","s":"Perak"},{"n":"Kuala Kangsar","epi":64.7,"perf":-0.6,"pop":122928,"q":"q4","s":"Perak"},{"n":"Larut and Matang","epi":49.7,"perf":-2.9,"pop":201368,"q":"q3","s":"Perak"},{"n":"Manjung","epi":58.7,"perf":31.7,"pop":196912,"q":"q1","s":"Perak"},{"n":"Perak Tengah","epi":64.5,"perf":-0.9,"pop":31642,"q":"q4","s":"Perak"},{"n":"Barat Daya","epi":56.5,"perf":20.8,"pop":188834,"q":"q1","s":"P. Pinang"},{"n":"Seberang Perai Selatan","epi":67.7,"perf":96.3,"pop":164912,"q":"q1","s":"P. Pinang"},{"n":"Seberang Perai Tengah","epi":67.8,"perf":18.7,"pop":410825,"q":"q1","s":"P. Pinang"},{"n":"Seberang Perai Utara","epi":72.5,"perf":5.4,"pop":289232,"q":"q1","s":"P. Pinang"},{"n":"Timur Laut","epi":71.0,"perf":-47.8,"pop":556575,"q":"q4","s":"P. Pinang"},{"n":"Beaufort","epi":45.8,"perf":18.8,"pop":17927,"q":"q2","s":"Sabah"},{"n":"Keningau","epi":45.6,"perf":-35.3,"pop":61016,"q":"q3","s":"Sabah"},{"n":"Kinabatangan","epi":30.7,"perf":-24.2,"pop":18642,"q":"q3","s":"Sabah"},{"n":"Kota Belud","epi":46.3,"perf":-44.1,"pop":22395,"q":"q3","s":"Sabah"},{"n":"Kota Kinabalu","epi":57.1,"perf":-0.1,"pop":470204,"q":"q4","s":"Sabah"},{"n":"Kota Marudu","epi":30.9,"perf":-27.2,"pop":15218,"q":"q3","s":"Sabah"},{"n":"Kudat","epi":31.8,"perf":-14.4,"pop":36915,"q":"q3","s":"Sabah"},{"n":"Kunak","epi":50.6,"perf":-26.6,"pop":21957,"q":"q4","s":"Sabah"},{"n":"Lahad Datu","epi":49.0,"perf":-3.5,"pop":97405,"q":"q3","s":"Sabah"},{"n":"Papar","epi":62.8,"perf":-11.2,"pop":85964,"q":"q4","s":"Sabah"},{"n":"Penampang","epi":58.4,"perf":2.9,"pop":147589,"q":"q1","s":"Sabah"},{"n":"Putatan","epi":71.0,"perf":-34.2,"pop":68811,"q":"q4","s":"Sabah"},{"n":"Ranau","epi":42.9,"perf":-62.4,"pop":21262,"q":"q3","s":"Sabah"},{"n":"Sandakan","epi":51.9,"perf":-32.7,"pop":334374,"q":"q4","s":"Sabah"},{"n":"Semporna","epi":42.4,"perf":-22.4,"pop":83337,"q":"q3","s":"Sabah"},{"n":"Sipitang","epi":56.8,"perf":4.4,"pop":16524,"q":"q1","s":"Sabah"},{"n":"Tawau","epi":48.6,"perf":23.5,"pop":288748,"q":"q2","s":"Sabah"},{"n":"Tuaran","epi":56.6,"perf":8.6,"pop":60761,"q":"q1","s":"Sabah"},{"n":"Bintulu","epi":45.1,"perf":470.3,"pop":153125,"q":"q2","s":"Sarawak"},{"n":"Kapit","epi":17.0,"perf":8.1,"pop":15234,"q":"q2","s":"Sarawak"},{"n":"Kuching","epi":53.8,"perf":46.2,"pop":558113,"q":"q1","s":"Sarawak"},{"n":"Limbang","epi":47.0,"perf":38.6,"pop":23371,"q":"q2","s":"Sarawak"},{"n":"Miri","epi":43.4,"perf":103.1,"pop":233945,"q":"q2","s":"Sarawak"},{"n":"Mukah","epi":43.5,"perf":114.3,"pop":17025,"q":"q2","s":"Sarawak"},{"n":"Samarahan","epi":60.9,"perf":-5.7,"pop":106650,"q":"q4","s":"Sarawak"},{"n":"Sarikei","epi":43.7,"perf":34.6,"pop":26018,"q":"q2","s":"Sarawak"},{"n":"Serian","epi":34.9,"perf":41.9,"pop":20531,"q":"q2","s":"Sarawak"},{"n":"Sibu","epi":44.4,"perf":45.5,"pop":209898,"q":"q2","s":"Sarawak"},{"n":"Sri Aman","epi":36.3,"perf":14.0,"pop":27692,"q":"q2","s":"Sarawak"},{"n":"Gombak","epi":72.7,"perf":-9.0,"pop":937001,"q":"q4","s":"Selangor"},{"n":"Hulu Langat","epi":74.8,"perf":-24.3,"pop":1367615,"q":"q4","s":"Selangor"},{"n":"Hulu Selangor","epi":68.5,"perf":89.3,"pop":178389,"q":"q1","s":"Selangor"},{"n":"Klang","epi":72.2,"perf":34.5,"pop":1084568,"q":"q1","s":"Selangor"},{"n":"Kuala Langat","epi":77.9,"perf":69.2,"pop":266753,"q":"q1","s":"Selangor"},{"n":"Kuala Selangor","epi":75.8,"perf":98.6,"pop":217665,"q":"q1","s":"Selangor"},{"n":"Petaling","epi":91.4,"perf":-64.0,"pop":2298130,"q":"q4","s":"Selangor"},{"n":"Sabak Bernam","epi":58.7,"perf":200.3,"pop":43251,"q":"q1","s":"Selangor"},{"n":"Sepang","epi":84.1,"perf":56.6,"pop":309147,"q":"q1","s":"Selangor"},{"n":"Besut","epi":61.3,"perf":-27.9,"pop":61426,"q":"q4","s":"Terengganu"},{"n":"Dungun","epi":59.0,"perf":83.7,"pop":111788,"q":"q1","s":"Terengganu"},{"n":"Hulu Terengganu","epi":57.5,"perf":24.5,"pop":13653,"q":"q1","s":"Terengganu"},{"n":"Kemaman","epi":63.7,"perf":30.7,"pop":140711,"q":"q1","s":"Terengganu"},{"n":"Kuala Terengganu","epi":66.8,"perf":-7.4,"pop":210222,"q":"q4","s":"Terengganu"},{"n":"Marang","epi":69.6,"perf":-38.3,"pop":64268,"q":"q4","s":"Terengganu"},{"n":"Kuala Lumpur","epi":100.0,"perf":-24.8,"pop":1982112,"q":"q4","s":"KL"},{"n":"Putrajaya","epi":94.4,"perf":1188.4,"pop":109202,"q":"q1","s":"Putrajaya"},{"n":"Labuan","epi":85.0,"perf":18.4,"pop":84605,"q":"q1","s":"Labuan"}];
+
+  var qColors = {
+    q1: 'rgba(16,185,129,0.5)',
+    q2: 'rgba(6,182,212,0.5)',
+    q3: 'rgba(107,114,128,0.5)',
+    q4: 'rgba(245,158,11,0.5)'
+  };
+  var qBorders = {
+    q1: 'rgba(16,185,129,0.8)',
+    q2: 'rgba(6,182,212,0.8)',
+    q3: 'rgba(107,114,128,0.8)',
+    q4: 'rgba(245,158,11,0.8)'
+  };
+
+  // Cap performance at +/-150 for display, scale bubble radius by sqrt(pop)
+  var maxPop = Math.max.apply(null, bubbleData.map(function(d){ return d.pop; }));
+  var datasets = ['q1','q2','q3','q4'].map(function(q) {
+    return {
+      label: q,
+      data: bubbleData.filter(function(d){ return d.q === q; }).map(function(d) {
+        return {
+          x: d.epi,
+          y: Math.max(-150, Math.min(150, d.perf)),
+          r: Math.max(3, Math.sqrt(d.pop / maxPop) * 35),
+          _name: d.n,
+          _state: d.s,
+          _pop: d.pop,
+          _perf: d.perf
+        };
+      }),
+      backgroundColor: qColors[q],
+      borderColor: qBorders[q],
+      borderWidth: 1
+    };
+  });
+
+  var bubbleCtx = document.getElementById('chartBubble');
+  if (bubbleCtx) {
+    new Chart(bubbleCtx, {
+      type: 'bubble',
+      data: { datasets: datasets },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                var d = ctx.raw;
+                return d._name + ' (' + d._state + ') | EPI: ' + d.x.toFixed(1) + ' | Perf: ' + (d._perf >= 0 ? '+' : '') + d._perf.toFixed(1) + '% | Pop: ' + d._pop.toLocaleString();
+              }
+            }
+          },
+          annotation: {
+            annotations: {
+              vLine: { type: 'line', xMin: 50, xMax: 50, borderColor: 'rgba(255,255,255,0.15)', borderWidth: 1, borderDash: [4,4] },
+              hLine: { type: 'line', yMin: 0, yMax: 0, borderColor: 'rgba(255,255,255,0.15)', borderWidth: 1, borderDash: [4,4] }
+            }
+          }
+        },
+        scales: {
+          x: {
+            title: { display: true, text: 'EPI score', color: '#6B7280' },
+            grid: { color: 'rgba(55,65,81,0.2)' },
+            ticks: { color: '#9CA3AF' },
+            min: 10,
+            max: 110
+          },
+          y: {
+            title: { display: true, text: 'Economic performance', color: '#6B7280' },
+            grid: { color: 'rgba(55,65,81,0.2)' },
+            ticks: { color: '#9CA3AF' },
+            min: -150,
+            max: 150
+          }
+        }
+      }
+    });
+  }
+})();
+
+// ========== DUMBBELL CHART (D3) ==========
+function renderDumbbell(period) {
+  const svg = d3.select('#dumbbellChart');
+  svg.selectAll('*').remove();
+
+  const data = DATA.fig16;
+  const values = period === '2006-2010' ? data.period1 : data.period2;
+  const margin = { top: 20, right: 40, bottom: 30, left: 130 };
+  const width = svg.node().getBoundingClientRect().width - margin.left - margin.right;
+  const height = 460 - margin.top - margin.bottom;
+
+  const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+  const y = d3.scaleBand().domain(data.states).range([0, height]).padding(0.35);
+  const maxAbs = Math.max(...values.map(Math.abs), 3.5);
+  const x = d3.scaleLinear().domain([-maxAbs, maxAbs]).range([0, width]);
+
+  // Grid lines
+  g.append('g').attr('transform', `translate(0,${height})`).call(d3.axisBottom(x).ticks(7).tickSize(-height).tickFormat(d => d + ' pp'))
+    .selectAll('line').attr('stroke', 'rgba(55,65,81,0.3)');
+  g.selectAll('.domain').attr('stroke', 'rgba(55,65,81,0.3)');
+
+  // Zero line
+  g.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', height).attr('stroke', 'rgba(255,255,255,0.2)').attr('stroke-width', 1);
+
+  // Y axis
+  g.append('g').call(d3.axisLeft(y).tickSize(0)).selectAll('text').attr('fill', '#D1D5DB').style('font-size', '11px');
+  g.selectAll('.domain').remove();
+
+  // Bars
+  data.states.forEach((state, i) => {
+    const val = values[i];
+    const yPos = y(state) + y.bandwidth() / 2;
+    const color = val >= 0 ? '#10B981' : '#F43F5E';
+    const glow = val >= 0 ? '0 0 8px rgba(16,185,129,0.4)' : '0 0 8px rgba(244,63,94,0.4)';
+
+    // Connector line
+    g.append('line')
+      .attr('x1', x(0)).attr('x2', x(val))
+      .attr('y1', yPos).attr('y2', yPos)
+      .attr('stroke', color).attr('stroke-width', 3).attr('stroke-opacity', 0.5)
+      .attr('stroke-linecap', 'round');
+
+    // Zero dot
+    g.append('circle')
+      .attr('cx', x(0)).attr('cy', yPos).attr('r', 5)
+      .attr('fill', '#374151').attr('stroke', '#6B7280').attr('stroke-width', 1.5);
+
+    // Value dot
+    g.append('circle')
+      .attr('cx', x(val)).attr('cy', yPos).attr('r', 7)
+      .attr('fill', color).attr('stroke', color).attr('stroke-width', 1)
+      .style('filter', `drop-shadow(${glow})`);
+  });
+
+  // Labels
+  g.selectAll('text.tick').attr('fill', '#D1D5DB');
+}
+
+function switchPeriod(period, btn) {
+  document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDumbbell(period);
+}
+
+// Initial render
+setTimeout(() => renderDumbbell('2006-2010'), 100);
+
+
+// ========== ACCORDION LOGIC ==========
+function toggleCard(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('active');
+  // Trigger Chart.js resize for any canvases inside the card
+  if (card.classList.contains('active')) {
+    setTimeout(function() {
+      card.querySelectorAll('canvas').forEach(function(c) {
+        var chartInstance = Chart.getChart(c);
+        if (chartInstance) chartInstance.resize();
+      });
+    }, 50);
+  }
+  updateNav();
+}
+
+let allExpanded = false;
+function toggleAll() {
+  allExpanded = !allExpanded;
+  document.querySelectorAll('.km-card').forEach(card => {
+    if (allExpanded) card.classList.add('active');
+    else card.classList.remove('active');
+  });
+  document.querySelectorAll('.expand-toggle').forEach(btn => {
+    btn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+  });
+  // Resize all charts when expanding all
+  if (allExpanded) {
+    setTimeout(function() {
+      document.querySelectorAll('canvas').forEach(function(c) {
+        var chartInstance = Chart.getChart(c);
+        if (chartInstance) chartInstance.resize();
+      });
+    }, 100);
+  }
+  updateNav();
+}
+
+function updateNav() {
+  document.querySelectorAll('.nav-dot').forEach(dot => {
+    const target = dot.getAttribute('href')?.replace('#', '');
+    const el = document.getElementById(target);
+    if (el && el.classList.contains('active')) {
+      dot.classList.add('active');
+    } else {
+      dot.classList.remove('active');
+    }
+  });
+}
+
+// Smooth scroll for nav dots
+document.querySelectorAll('.nav-dot').forEach(dot => {
+  dot.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = dot.getAttribute('href');
+    const el = document.querySelector(target);
+    if (el) {
+      if (el.classList.contains('km-card') && !el.classList.contains('active')) {
+        el.classList.add('active');
+      }
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      updateNav();
+    }
+  });
+});
+
+
+// ========== ANIMATED COUNTERS ==========
+function animateCounters() {
+  document.querySelectorAll('.hero-stat .number').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    let current = 0;
+    const step = Math.max(1, Math.floor(target / 40));
+    const interval = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(interval); }
+      el.textContent = current;
+    }, 30);
+  });
+}
+
+// Run on load
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounters();
+      observer.unobserve(entry.target);
+    }
+  });
+});
+observer.observe(document.querySelector('.hero-stats'));
+
+// ========== EPI MAP ==========
+(function() {
+  if (typeof MYS_EPI_GEO === 'undefined') { console.error('EPI GeoJSON not loaded'); return; }
+
+  const epiColors = {
+    very_high: '#2166ac',
+    high: '#92c5de',
+    medium: '#f7e5b2',
+    low: '#e08214',
+    very_low: '#cc2a2a'
+  };
+
+  const peninsularStates = new Set(['Johor','Kedah','Kelantan','KualaLumpur','Melaka','NegeriSembilan','Pahang','Perak','Perlis','PulauPinang','Putrajaya','Selangor','Trengganu']);
+
+  const geo = MYS_EPI_GEO;
+  const penFeatures = { type:'FeatureCollection', features: geo.features.filter(function(f) { return peninsularStates.has(f.properties.s); }) };
+  const eastFeatures = { type:'FeatureCollection', features: geo.features.filter(function(f) { return !peninsularStates.has(f.properties.s); }) };
+
+  function renderMap(containerId, data, label) {
+    var container = document.getElementById(containerId);
+    if (!container) { console.error('Container not found: ' + containerId); return; }
+    var w = container.clientWidth || 400;
+    var h = container.clientHeight || 450;
+
+    var svg = d3.select('#' + containerId).append('svg')
+      .attr('width', w).attr('height', h);
+
+    var projection = d3.geoMercator().fitSize([w - 20, h - 40], data);
+    var pathGen = d3.geoPath().projection(projection);
+
+    var tooltip = d3.select('body').append('div')
+      .style('position','absolute').style('background','rgba(17,24,39,0.95)')
+      .style('color','#e5e7eb').style('padding','8px 12px').style('border-radius','6px')
+      .style('font-size','12px').style('pointer-events','none').style('opacity','0')
+      .style('z-index','1000').style('border','1px solid rgba(255,255,255,0.1)');
+
+    svg.selectAll('path')
+      .data(data.features)
+      .enter().append('path')
+      .attr('d', pathGen)
+      .attr('fill', function(d) { return epiColors[d.properties.cat] || '#444'; })
+      .attr('stroke', '#1a1a2e')
+      .attr('stroke-width', 0.5)
+      .on('mouseover', function(event, d) {
+        d3.select(this).attr('stroke', '#fff').attr('stroke-width', 1.5);
+        tooltip.style('opacity', '1')
+          .html('<strong>' + d.properties.n + '</strong><br>' + d.properties.s + '<br>EPI: ' + d.properties.epi);
+      })
+      .on('mousemove', function(event) {
+        tooltip.style('left', (event.pageX + 12) + 'px').style('top', (event.pageY - 28) + 'px');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('stroke', '#1a1a2e').attr('stroke-width', 0.5);
+        tooltip.style('opacity', '0');
+      });
+
+    svg.append('text')
+      .attr('x', w/2).attr('y', h - 5)
+      .attr('text-anchor','middle').attr('fill','#6B7280').attr('font-size','11px')
+      .text(label);
+  }
+
+  renderMap('epiMapPeninsular', penFeatures, 'Peninsular Malaysia');
+  renderMap('epiMapEast', eastFeatures, 'East Malaysia');
+
+  // Performance-Potential map
+  var perfColors = {
+    q1: '#10B981',  // High Potential, High Performance (green)
+    q2: '#06B6D4',  // Low Potential, High Performance (cyan)
+    q3: '#6B7280',  // Low Potential, Low Performance (grey)
+    q4: '#F59E0B'   // High Potential, Low Performance (amber)
+  };
+  var perfLabels = {
+    q1: 'High Potential, High Performance',
+    q2: 'Low Potential, High Performance',
+    q3: 'Low Potential, Low Performance',
+    q4: 'High Potential, Low Performance'
+  };
+
+  function renderPerfMap(containerId, data, label) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    var w = container.clientWidth || 400;
+    var h = container.clientHeight || 450;
+
+    var svg = d3.select('#' + containerId).append('svg')
+      .attr('width', w).attr('height', h);
+
+    var projection = d3.geoMercator().fitSize([w - 20, h - 40], data);
+    var pathGen = d3.geoPath().projection(projection);
+
+    var tooltip = d3.select('body').append('div')
+      .style('position','absolute').style('background','rgba(17,24,39,0.95)')
+      .style('color','#e5e7eb').style('padding','8px 12px').style('border-radius','6px')
+      .style('font-size','12px').style('pointer-events','none').style('opacity','0')
+      .style('z-index','1000').style('border','1px solid rgba(255,255,255,0.1)');
+
+    svg.selectAll('path')
+      .data(data.features)
+      .enter().append('path')
+      .attr('d', pathGen)
+      .attr('fill', function(d) { return perfColors[d.properties.q] || '#444'; })
+      .attr('stroke', '#1a1a2e')
+      .attr('stroke-width', 0.5)
+      .on('mouseover', function(event, d) {
+        d3.select(this).attr('stroke', '#fff').attr('stroke-width', 1.5);
+        var p = d.properties;
+        var perfText = p.perf >= 0 ? 'Overperforming (+' + p.perf + '%)' : 'Underperforming (' + p.perf + '%)';
+        tooltip.style('opacity', '1')
+          .html('<strong>' + p.n + '</strong><br>' + p.s + '<br>EPI: ' + p.epi + '<br>' + perfText + '<br><em>' + (perfLabels[p.q] || '') + '</em>');
+      })
+      .on('mousemove', function(event) {
+        tooltip.style('left', (event.pageX + 12) + 'px').style('top', (event.pageY - 28) + 'px');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('stroke', '#1a1a2e').attr('stroke-width', 0.5);
+        tooltip.style('opacity', '0');
+      });
+
+    svg.append('text')
+      .attr('x', w/2).attr('y', h - 5)
+      .attr('text-anchor','middle').attr('fill','#6B7280').attr('font-size','11px')
+      .text(label);
+  }
+
+  renderPerfMap('perfMapPeninsular', penFeatures, 'Peninsular Malaysia');
+  renderPerfMap('perfMapEast', eastFeatures, 'East Malaysia');
+
+  // State-level average EPI map
+  var stateAvg = {};
+  geo.features.forEach(function(f) {
+    var s = f.properties.s;
+    if (!stateAvg[s]) stateAvg[s] = { total: 0, count: 0 };
+    stateAvg[s].total += f.properties.epi;
+    stateAvg[s].count += 1;
+  });
+
+  function stateColor(avgEpi) {
+    if (avgEpi >= 68.7) return '#2166ac';
+    if (avgEpi >= 59.3) return '#92c5de';
+    if (avgEpi >= 40.6) return '#f7e5b2';
+    if (avgEpi >= 31.2) return '#e08214';
+    return '#cc2a2a';
+  }
+
+  // State-level map (separate from district map)
+  function drawStateMap(containerId, isPeninsular) {
+    var container = document.getElementById(containerId);
+    if (!container || typeof MYS_STATES_GEO === 'undefined') return;
+    var w = container.clientWidth || 400;
+    var h = container.clientHeight || 380;
+
+    var features = MYS_STATES_GEO.features.filter(function(f) {
+      return isPeninsular ? peninsularStates.has(f.properties.s) : !peninsularStates.has(f.properties.s);
+    });
+    var fc = { type: 'FeatureCollection', features: features };
+
+    var svg = d3.select('#' + containerId).append('svg').attr('width', w).attr('height', h);
+
+    // Use geoIdentity with reflectY to avoid spherical winding order issues
+    var proj = d3.geoIdentity().reflectY(true).fitSize([w - 20, h - 30], fc);
+    var path = d3.geoPath().projection(proj);
+
+    var tip = d3.select('body').append('div')
+      .style('position','absolute').style('background','rgba(17,24,39,0.95)')
+      .style('color','#e5e7eb').style('padding','8px 12px').style('border-radius','6px')
+      .style('font-size','12px').style('pointer-events','none').style('opacity','0')
+      .style('z-index','1000');
+
+    svg.selectAll('path')
+      .data(features)
+      .enter().append('path')
+      .attr('d', path)
+      .attr('fill', function(d) { return stateColor(d.properties.epi); })
+      .attr('stroke', '#0f172a')
+      .attr('stroke-width', 1.5)
+      .on('mouseover', function(event, d) {
+        d3.select(this).attr('stroke', '#fff').attr('stroke-width', 2.5);
+        tip.style('opacity','1').html('<strong>' + d.properties.s.replace(/([a-z])([A-Z])/g,'$1 $2') + '</strong><br>Avg EPI: ' + d.properties.epi);
+      })
+      .on('mousemove', function(event) {
+        tip.style('left',(event.pageX+12)+'px').style('top',(event.pageY-28)+'px');
+      })
+      .on('mouseout', function() {
+        d3.select(this).attr('stroke','#0f172a').attr('stroke-width',1.5);
+        tip.style('opacity','0');
+      });
+
+    // Labels using bounding box center instead of geoCentroid (avoid spherical issues)
+    features.forEach(function(feat) {
+      var bounds = path.bounds(feat);
+      var cx = (bounds[0][0] + bounds[1][0]) / 2;
+      var cy = (bounds[0][1] + bounds[1][1]) / 2;
+      svg.append('text').attr('x',cx).attr('y',cy)
+        .attr('text-anchor','middle').attr('fill','#fff').attr('font-size','9px').attr('font-weight','700')
+        .style('text-shadow','0 0 4px #000, 0 0 8px #000').style('pointer-events','none')
+        .text(feat.properties.s.replace(/([a-z])([A-Z])/g,'$1 $2'));
+    });
+
+    svg.append('text').attr('x',w/2).attr('y',h-5)
+      .attr('text-anchor','middle').attr('fill','#6B7280').attr('font-size','11px')
+      .text(isPeninsular ? 'Peninsular Malaysia' : 'East Malaysia');
+  }
+
+  drawStateMap('epiStateMapPen', true);
+  drawStateMap('epiStateMapEast', false);
+})();
+
+// ========== STATE PROFILES ==========
+const stateProfiles = [
+  { id:'kelantan', name:'Kelantan', pop:'1.9m', popShare:'6%', gni:'RM17,368', wbCat:'Lower Middle Income', poverty:'11.5%', gdp:'RM28.7bn', gdpShare:'1.7%', gap:'1/8 of KL', ratio:7.9, potential:5.3, actual:3.8, sectors:{services:23,mfg:5,agri:8,mining:20,construction:0}, fiscal:{tax:14,nontax:30,transfers:51}, epi:{q1:0,q2:7,q3:19,q4:74}, topDistricts:'Kota Bharu, Tanah Merah, Machang', constraints:'Low urbanization, capital mobility frictions, lower private-sector dynamism', policyLever:'Address frictions and strengthen infrastructure and urban-rural connectivity' },
+  { id:'terengganu', name:'Terengganu', pop:'1.2m', popShare:'4%', gni:'RM32,442', wbCat:'Upper Middle Income', poverty:'4.8%', gdp:'RM39.9bn', gdpShare:'2.4%', gap:'1/4 of KL', ratio:4.2, potential:4.7, actual:2.9, sectors:{services:52,mfg:37,agri:7,mining:0,construction:0}, fiscal:{tax:4,nontax:9,transfers:87}, epi:{q1:67,q2:0,q3:0,q4:33}, topDistricts:'Kuala Terengganu, Marang, Kemaman', constraints:'Regulatory constraints, over-reliance on petroleum industries', policyLever:'Diversify investment beyond petroleum, targeted skills upgrading' },
+  { id:'pahang', name:'Pahang', pop:'1.7m', popShare:'5%', gni:'RM49,617', wbCat:'Upper Middle Income', poverty:'5.9%', gdp:'RM68.7bn', gdpShare:'4.2%', gap:'1/3 of KL', ratio:2.7, potential:4.8, actual:3.3, sectors:{services:51.7,mfg:21.2,agri:22.3,mining:0,construction:0}, fiscal:{tax:30,nontax:24,transfers:42}, epi:{q1:61,q2:28,q3:11,q4:0}, topDistricts:'Temerloh, Kuantan, Bentong', constraints:'Weak service-sector depth, limited road connectivity, flood exposure', policyLever:'Improve connectivity and expand service-sector activity' },
+  { id:'perak', name:'Perak', pop:'2.6m', popShare:'8%', gni:'RM38,996', wbCat:'Upper Middle Income', poverty:'6.9%', gdp:'RM86.2bn', gdpShare:'5.2%', gap:'30% of KL', ratio:3.5, potential:5.3, actual:4.4, sectors:{services:63.3,mfg:19.4,agri:14,mining:0,construction:0}, fiscal:{tax:29,nontax:23,transfers:45}, epi:{q1:30,q2:0,q3:10,q4:60}, topDistricts:'Kampar, Batang Padang, Kuala Kangsar', constraints:'Uneven structural upgrading, weaker human-capital/industry linkages', policyLever:'Strengthen skills-industry matching and improve connectivity' },
+  { id:'kedah', name:'Kedah', pop:'2.2m', popShare:'7%', gni:'RM27,268', wbCat:'Upper Middle Income', poverty:'8.5%', gdp:'RM54.0bn', gdpShare:'3.3%', gap:'1/5 of KL', ratio:5, potential:5.4, actual:4.2, sectors:{services:56.1,mfg:29.9,agri:10.6,mining:0,construction:0}, fiscal:{tax:28,nontax:20,transfers:52}, epi:{q1:0,q2:3,q3:34,q4:63}, topDistricts:'Kubang Pasu, Langkawi, Bandar Baharu', constraints:'Broad-based district underperformance, institutional-quality gaps, climate risks', policyLever:'Strengthen linkages and connectivity to spread activity more widely' },
+  { id:'johor', name:'Johor', pop:'4.2m', popShare:'12%', gni:'RM44,762', wbCat:'Upper Middle Income', poverty:'2.5%', gdp:'RM158.0bn', gdpShare:'9.6%', gap:'1/3 of KL', ratio:3, potential:5.5, actual:4.2, sectors:{services:53.9,mfg:29.1,agri:11.3,mining:0,construction:0}, fiscal:{tax:26,nontax:34,transfers:38}, epi:{q1:6,q2:0,q3:0,q4:94}, topDistricts:'Johor Baharu, Pontian, Kota Tinggi', constraints:'Governance inefficiencies, regulatory barriers', policyLever:'Systematic peer learning, invest in education/health/digital connectivity' },
+  { id:'wpkl', name:'W.P. Kuala Lumpur', pop:'2.1m', popShare:'6%', gni:'RM136,365', wbCat:'High Income', poverty:'1%', gdp:'RM265.8bn', gdpShare:'16.1%', gap:'Highest income state', ratio:1, potential:4.1, actual:4.9, sectors:{services:91.9,mfg:2.5,agri:0,mining:0,construction:0}, fiscal:{tax:4,nontax:9,transfers:87}, epi:{q1:0,q2:0,q3:0,q4:100}, topDistricts:'Single district', constraints:'High exposure to pluvial floods', policyLever:'Reduce urban frictions (congestion, housing, regulatory bottlenecks)' },
+  { id:'nsembilan', name:'N. Sembilan', pop:'1.2m', popShare:'4%', gni:'RM53,928', wbCat:'Upper Middle Income', poverty:'4%', gdp:'RM54.3bn', gdpShare:'3.3%', gap:'40% of KL', ratio:2.5, potential:5.0, actual:3.5, sectors:{services:52.8,mfg:37.6,agri:6.3,mining:0,construction:0}, fiscal:{tax:18,nontax:30,transfers:48}, epi:{q1:34,q2:2,q3:0,q4:64}, topDistricts:'Seremban, Port Dickson, Kuala Pilah', constraints:'Seremban underperforming despite very high potential (EPI 72.6)', policyLever:'Unlock Seremban potential, reduce urban/regulatory bottlenecks' },
+  { id:'ppinang', name:'Pulau Pinang', pop:'1.8m', popShare:'5%', gni:'RM76,033', wbCat:'High Income', poverty:'1.9%', gdp:'RM121.5bn', gdpShare:'7.4%', gap:'1/2 of KL', ratio:1.8, potential:5.1, actual:4.7, sectors:{services:48.1,mfg:46.1,agri:1.8,mining:0,construction:0}, fiscal:{tax:16,nontax:44,transfers:35}, epi:{q1:77,q2:0,q3:10,q4:23}, topDistricts:'All 5 districts are high potential', constraints:'Highly exposed to floods', policyLever:'Remove bottlenecks in underperforming high-potential areas' },
+  { id:'perlis', name:'Perlis', pop:'0.3m', popShare:'0.3%', gni:'RM24,695', wbCat:'Upper Middle Income', poverty:'3.6%', gdp:'RM6.5bn', gdpShare:'0.4%', gap:'18% of KL', ratio:5.5, potential:5.3, actual:2.5, sectors:{services:70.4,mfg:7.5,agri:17.1,mining:0,construction:0}, fiscal:{tax:11,nontax:13,transfers:73}, epi:{q1:0,q2:0,q3:0,q4:100}, topDistricts:'Single district', constraints:'Regulatory constraints, governance weaknesses, limited industrial sector', policyLever:'Remove bottlenecks through targeted reforms and stronger service delivery' },
+  { id:'selangor', name:'Selangor', pop:'7.4m', popShare:'22%', gni:'RM65,907', wbCat:'High Income', poverty:'0.9%', gdp:'RM432.1bn', gdpShare:'26.2%', gap:'1/2 of KL', ratio:2.1, potential:5.7, actual:5.0, sectors:{services:61.1,mfg:29.1,agri:1.1,mining:0,construction:0}, fiscal:{tax:23,nontax:47,transfers:28}, epi:{q1:28,q2:0,q3:0,q4:72}, topDistricts:'Petaling, Sepang, Kuala Langat', constraints:'Petaling underperforms sharply despite EPI 91', policyLever:'Target urban efficiency fixes, reduce congestion and bottlenecks' },
+  { id:'melaka', name:'Melaka', pop:'1.0m', popShare:'3%', gni:'RM54,553', wbCat:'Upper Middle Income', poverty:'3%', gdp:'RM48.9bn', gdpShare:'3.0%', gap:'40% of KL', ratio:2.5, potential:5.3, actual:3.8, sectors:{services:51.4,mfg:35.9,agri:9.5,mining:0,construction:0}, fiscal:{tax:22,nontax:42,transfers:33}, epi:{q1:9,q2:0,q3:0,q4:91}, topDistricts:'Alor Gajah, Jasin, Melaka Tengah', constraints:'Melaka Tengah underperforms despite high potential', policyLever:'Reduce congestion/regulatory frictions, improve service delivery' },
+  { id:'sabah', name:'Sabah', pop:'3.7m', popShare:'11%', gni:'RM30,605', wbCat:'Upper Middle Income', poverty:'17.7%', gdp:'RM84.3bn', gdpShare:'5.1%', gap:'1/5 of KL', ratio:4.5, potential:5.2, actual:2.3, sectors:{services:52.4,mfg:7.2,agri:14.5,mining:22,construction:0}, fiscal:{tax:33,nontax:44,transfers:19}, epi:{q1:6,q2:14,q3:28,q4:52}, topDistricts:'Putatan, Papar, Kota Kinabalu', constraints:'Limited structural transformation, high poverty, weak human capital', policyLever:'Build human capital and industrial capabilities, flood-resilient infrastructure' },
+  { id:'sarawak', name:'Sarawak', pop:'2.5m', popShare:'7%', gni:'RM73,426', wbCat:'High Income', poverty:'8.4%', gdp:'RM148.2bn', gdpShare:'9.0%', gap:'1/2 of KL', ratio:1.9, potential:4.1, actual:2.5, sectors:{services:38.6,mfg:25.8,agri:10.2,mining:21,construction:0}, fiscal:{tax:40,nontax:50,transfers:9}, epi:{q1:27,q2:70,q3:1,q4:2}, topDistricts:'Kuching, Samarahan, Limbang', constraints:'Low industrial employment, weaker education, limited road connectivity', policyLever:'Diversify beyond resource sectors, invest in human capital and road connectivity' }
+];
+
+const catColors = { 'High Income': 'var(--cyan)', 'Upper Middle Income': 'var(--amber)', 'Lower Middle Income': 'var(--rose)' };
+
+function renderStateGrid() {
+  const grid = document.getElementById('stateGrid');
+  grid.innerHTML = stateProfiles.map(s => `
+    <div onclick="showState('${s.id}')" style="cursor:pointer; text-align:center; padding:1rem; border:1px solid var(--border); border-radius:10px; transition:all 0.2s;" onmouseover="this.style.borderColor='var(--cyan)';this.style.background='rgba(6,182,212,0.05)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='transparent'" id="tile-${s.id}">
+      <div style="font-size:1rem; font-weight:700; color:var(--text); margin-bottom:0.3rem;">${s.name}</div>
+      <div style="font-size:0.7rem; color:${catColors[s.wbCat]};">${s.wbCat}</div>
+    </div>
+  `).join('');
+}
+
+function showState(id) {
+  const s = stateProfiles.find(p => p.id === id);
+  if (!s) return;
+  const detail = document.getElementById('stateDetail');
+  const gapPct = s.actual >= s.potential ? 'var(--emerald)' : 'var(--rose)';
+  const gapSign = s.actual >= s.potential ? '+' : '';
+  const gapVal = (s.actual - s.potential).toFixed(1);
+
+  detail.style.display = 'block';
+  detail.innerHTML = `
+    <div class="chart-wrapper" style="padding:2rem; position:relative;">
+      <button onclick="document.getElementById('stateDetail').style.display='none';window.scrollTo({top:document.getElementById('stateGrid').offsetTop-80,behavior:'smooth'})" style="position:absolute;top:1rem;right:1rem;background:none;border:1px solid var(--border);border-radius:6px;color:var(--muted);cursor:pointer;padding:0.3rem 0.8rem;font-size:0.8rem;">Close</button>
+
+      <div style="font-family:var(--heading-font); font-size:1.5rem; color:var(--text); margin-bottom:0.3rem;">${s.name}</div>
+      <div style="font-size:0.8rem; color:${catColors[s.wbCat]}; margin-bottom:1.2rem;">${s.wbCat}</div>
+
+      <!-- Key stats row -->
+      <div style="display:flex; flex-wrap:wrap; gap:1.5rem; margin-bottom:1.5rem; font-size:0.85rem;">
+        <div><span style="color:var(--muted);">Population:</span> <strong>${s.pop}</strong> (${s.popShare})</div>
+        <div><span style="color:var(--muted);">GNI per capita:</span> <strong>${s.gni}</strong></div>
+        <div><span style="color:var(--muted);">Poverty rate:</span> <strong>${s.poverty}</strong></div>
+        <div><span style="color:var(--muted);">GDP:</span> <strong>${s.gdp}</strong> (${s.gdpShare})</div>
+        <div><span style="color:var(--muted);">Income gap:</span> <strong>${s.gap}</strong></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem;">
+        <!-- Potential vs Actual -->
+        <div style="border:1px solid var(--border); border-radius:10px; padding:1.2rem;">
+          <div style="font-size:0.8rem; font-weight:600; color:var(--text); margin-bottom:0.8rem;">Potential vs Actual Growth (2011-2021)</div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:1rem;">
+            <div style="text-align:center;">
+              <div style="font-size:1.6rem; font-weight:700; color:var(--text);">${s.potential}%</div>
+              <div style="font-size:0.7rem; color:var(--muted);">Potential</div>
+            </div>
+            <div style="font-size:0.9rem; color:var(--muted);">vs</div>
+            <div style="text-align:center;">
+              <div style="font-size:1.6rem; font-weight:700; color:${gapPct};">${s.actual}%</div>
+              <div style="font-size:0.7rem; color:var(--muted);">Actual</div>
+            </div>
+          </div>
+          <div style="text-align:center; margin-top:0.6rem; font-size:0.8rem; color:${gapPct}; font-weight:600;">Gap: ${gapSign}${gapVal} pp</div>
+        </div>
+
+        <!-- EPI Matrix -->
+        <div style="border:1px solid var(--border); border-radius:10px; padding:1.2rem;">
+          <div style="font-size:0.8rem; font-weight:600; color:var(--text); margin-bottom:0.8rem;">EPI Potential-Performance Matrix</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.4rem; font-size:0.75rem; text-align:center;">
+            <div style="background:rgba(6,182,212,0.1); border-radius:6px; padding:0.5rem;">
+              <div style="color:var(--cyan); font-weight:700;">${s.epi.q2}%</div>
+              <div style="color:var(--muted);">Low pot. High perf.</div>
+            </div>
+            <div style="background:rgba(16,185,129,0.1); border-radius:6px; padding:0.5rem;">
+              <div style="color:var(--emerald); font-weight:700;">${s.epi.q1}%</div>
+              <div style="color:var(--muted);">High pot. High perf.</div>
+            </div>
+            <div style="background:rgba(107,114,128,0.1); border-radius:6px; padding:0.5rem;">
+              <div style="color:var(--muted); font-weight:700;">${s.epi.q3}%</div>
+              <div style="color:var(--muted);">Low pot. Low perf.</div>
+            </div>
+            <div style="background:rgba(245,158,11,0.1); border-radius:6px; padding:0.5rem;">
+              <div style="color:var(--amber); font-weight:700;">${s.epi.q4}%</div>
+              <div style="color:var(--muted);">High pot. Low perf.</div>
+            </div>
+          </div>
+          <div style="font-size:0.7rem; color:var(--muted); margin-top:0.5rem;">Top districts: ${s.topDistricts}</div>
+        </div>
+
+        <!-- Fiscal -->
+        <div style="border:1px solid var(--border); border-radius:10px; padding:1.2rem;">
+          <div style="font-size:0.8rem; font-weight:600; color:var(--text); margin-bottom:0.8rem;">State Revenue Composition (%)</div>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <div style="width:60px; font-size:0.75rem; color:var(--muted);">Tax</div>
+              <div style="flex:1; height:18px; background:rgba(55,65,81,0.2); border-radius:4px; overflow:hidden;">
+                <div style="width:${s.fiscal.tax}%; height:100%; background:var(--cyan); border-radius:4px;"></div>
+              </div>
+              <div style="width:30px; font-size:0.75rem; color:var(--text); text-align:right;">${s.fiscal.tax}%</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <div style="width:60px; font-size:0.75rem; color:var(--muted);">Non-tax</div>
+              <div style="flex:1; height:18px; background:rgba(55,65,81,0.2); border-radius:4px; overflow:hidden;">
+                <div style="width:${s.fiscal.nontax}%; height:100%; background:var(--amber); border-radius:4px;"></div>
+              </div>
+              <div style="width:30px; font-size:0.75rem; color:var(--text); text-align:right;">${s.fiscal.nontax}%</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <div style="width:60px; font-size:0.75rem; color:var(--muted);">Fed. transfers</div>
+              <div style="flex:1; height:18px; background:rgba(55,65,81,0.2); border-radius:4px; overflow:hidden;">
+                <div style="width:${s.fiscal.transfers}%; height:100%; background:var(--rose); border-radius:4px;"></div>
+              </div>
+              <div style="width:30px; font-size:0.75rem; color:var(--text); text-align:right;">${s.fiscal.transfers}%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Constraints and Policy -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:1.5rem;">
+        <div style="background:rgba(244,63,94,0.04); border:1px solid rgba(244,63,94,0.2); border-radius:10px; padding:1rem;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--rose); margin-bottom:0.4rem;">Key Constraints</div>
+          <div style="font-size:0.85rem; color:var(--text); line-height:1.5;">${s.constraints}</div>
+        </div>
+        <div style="background:rgba(6,182,212,0.04); border:1px solid rgba(6,182,212,0.2); border-radius:10px; padding:1rem;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); margin-bottom:0.4rem;">Policy Lever</div>
+          <div style="font-size:0.85rem; color:var(--text); line-height:1.5;">${s.policyLever}</div>
+        </div>
+      </div>
+    </div>
+  `;
+  detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+renderStateGrid();
+</script>
+
+</body>
+</html>
